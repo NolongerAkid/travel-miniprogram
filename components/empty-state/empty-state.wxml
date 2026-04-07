@@ -1,0 +1,5 @@
+<view class="empty">
+  <view class="empty-image"></view>
+  <text class="empty-title">{{title}}</text>
+  <text wx:if="{{subtitle}}" class="empty-subtitle">{{subtitle}}</text>
+</view>

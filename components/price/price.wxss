@@ -1,0 +1,42 @@
+:host {
+  display: inline-flex;
+}
+
+.price-wrap {
+  display: flex;
+  align-items: baseline;
+  line-height: 1;
+}
+
+.symbol {
+  font-size: 24rpx;
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.current-int {
+  font-size: 44rpx;
+  color: var(--color-accent);
+  font-weight: 800;
+  margin-left: 2rpx;
+}
+
+.current-dec {
+  font-size: 26rpx;
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.unit {
+  font-size: 22rpx;
+  color: var(--color-accent);
+  margin-left: 4rpx;
+  opacity: 0.8;
+}
+
+.original {
+  font-size: 22rpx;
+  color: var(--color-muted-fg);
+  text-decoration: line-through;
+  margin-left: 12rpx;
+}

@@ -1,0 +1,185 @@
+<!-- 首页 -->
+<view class="page">
+
+  <!-- 自定义导航栏 -->
+  <view class="nav-bar" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-bar-content">
+      <!-- 城市定位 -->
+      <view class="nav-city" bindtap="onCityTap">
+        <view class="css-icon icon-pin"></view>
+        <text class="nav-city-name">{{currentCity}}</text>
+        <view class="nav-city-arrow"></view>
+      </view>
+      <!-- 搜索栏 -->
+      <view class="nav-search" bindtap="onSearchFocus">
+        <view class="css-icon icon-search"></view>
+        <text class="search-placeholder">搜索目的地 / 线路 / 关键词</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 占位高度 -->
+  <view style="height: {{statusBarHeight + 56}}px;"></view>
+
+  <!-- 轮播 Banner -->
+  <view class="banner-section">
+    <swiper
+      class="banner-swiper"
+      autoplay="{{true}}"
+      interval="{{4000}}"
+      duration="{{600}}"
+      circular="{{true}}"
+      indicator-dots="{{false}}"
+      bindchange="onBannerChange"
+    >
+      <swiper-item wx:for="{{bannerList}}" wx:key="id">
+        <view
+          class="banner-item"
+          style="background: linear-gradient(135deg, {{item.color1}}, {{item.color2}});"
+          bindtap="onBannerTap"
+          data-id="{{item.id}}"
+        >
+          <view class="banner-text">
+            <text class="banner-title">{{item.title}}</text>
+            <text class="banner-subtitle">{{item.subtitle}}</text>
+          </view>
+          <view class="banner-decoration">
+            <view class="banner-circle c1"></view>
+            <view class="banner-circle c2"></view>
+            <view class="banner-circle c3"></view>
+          </view>
+        </view>
+      </swiper-item>
+    </swiper>
+    <!-- 自定义指示器 -->
+    <view class="banner-dots">
+      <view
+        wx:for="{{bannerList}}"
+        wx:key="id"
+        class="dot {{currentBanner === index ? 'dot-active' : ''}}"
+      ></view>
+    </view>
+  </view>
+
+  <!-- 分类导航 -->
+  <view class="category-section">
+    <view class="category-grid">
+      <view
+        class="category-item"
+        wx:for="{{categories}}"
+        wx:key="id"
+        bindtap="onCategoryTap"
+        data-id="{{item.id}}"
+        data-name="{{item.name}}"
+      >
+        <view class="category-icon-wrap icon-bg-{{item.iconType}}">
+          <view class="css-icon icon-{{item.iconType}}"></view>
+        </view>
+        <text class="category-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 热门推荐 -->
+  <view class="section">
+    <view class="section-header">
+      <view class="section-title-wrap">
+        <text class="section-title">热门推荐</text>
+        <view class="section-title-badge">HOT</view>
+      </view>
+      <view class="section-more" bindtap="onViewMoreHot">
+        <text>查看更多</text>
+        <view class="more-arrow-icon"></view>
+      </view>
+    </view>
+
+    <scroll-view class="hot-scroll" scroll-x="{{true}}" enhanced="{{true}}" show-scrollbar="{{false}}">
+      <view class="hot-list">
+        <view
+          class="hot-card"
+          wx:for="{{hotTours}}"
+          wx:key="id"
+          bindtap="onTourTap"
+          data-id="{{item.id}}"
+        >
+          <!-- 封面用渐变色占位 -->
+          <view class="hot-cover" style="background: {{item.coverImage}};">
+            <view class="hot-cover-overlay">
+              <text class="hot-duration">{{item.duration}}</text>
+            </view>
+            <view class="hot-rating">
+              <view class="css-icon icon-star"></view>
+              <text>{{item.rating}}</text>
+            </view>
+          </view>
+          <view class="hot-info">
+            <text class="hot-title text-ellipsis-2">{{item.title}}</text>
+            <view class="hot-meta">
+              <text class="hot-departure">{{item.departure}}出发</text>
+            </view>
+            <view class="hot-bottom">
+              <view class="hot-price">
+                <text class="price-symbol">¥</text>
+                <text class="price-value">{{item.price}}</text>
+                <text class="price-unit">起</text>
+              </view>
+              <text class="hot-sales">{{item.salesCount}}人出游</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 特价专区 -->
+  <view class="section">
+    <view class="section-header">
+      <view class="section-title-wrap">
+        <text class="section-title">特价专区</text>
+        <view class="section-title-badge badge-accent">SALE</view>
+      </view>
+      <view class="section-more" bindtap="onViewMoreSpecial">
+        <text>查看更多</text>
+        <view class="more-arrow-icon"></view>
+      </view>
+    </view>
+
+    <view class="special-list">
+      <view
+        class="special-card"
+        wx:for="{{specialTours}}"
+        wx:key="id"
+        bindtap="onTourTap"
+        data-id="{{item.id}}"
+      >
+        <!-- 左侧封面 -->
+        <view class="special-cover" style="background: {{item.coverImage}};">
+          <view class="special-badge" wx:if="{{index < 2}}">
+            <text>限时抢</text>
+          </view>
+        </view>
+        <!-- 右侧信息 -->
+        <view class="special-info">
+          <text class="special-title text-ellipsis">{{item.title}}</text>
+          <text class="special-subtitle text-ellipsis">{{item.subtitle}}</text>
+          <view class="special-tags">
+            <text class="tag tag-primary" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+          </view>
+          <view class="special-bottom">
+            <view class="special-price">
+              <text class="price-symbol">¥</text>
+              <text class="price-value">{{item.price}}</text>
+              <text class="price-original">¥{{item.originalPrice}}</text>
+            </view>
+            <view class="special-sales">
+              <text>{{item.salesCount}}人已购</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部安全区 -->
+  <view class="safe-bottom"></view>
+</view>

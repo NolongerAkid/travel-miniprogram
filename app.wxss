@@ -1,0 +1,201 @@
+/* ========== Aurora UI 设计体系 — 全局 CSS 变量 ========== */
+page {
+  /* 语义化颜色 Token */
+  --color-primary: #0EA5E9;
+  --color-primary-light: #38BDF8;
+  --color-primary-dark: #0284C7;
+  --color-secondary: #38BDF8;
+  --color-accent: #EA580C;
+  --color-accent-light: #F97316;
+  --color-bg: #F0F9FF;
+  --color-bg-page: #F0F9FF;
+  --color-text: #0C4A6E;
+  --color-card: #FFFFFF;
+  --color-muted: #E8F2F8;
+  --color-muted-fg: #64748B;
+  --color-border: #BAE6FD;
+  --color-destructive: #DC2626;
+  --color-ring: #0EA5E9;
+  --color-success: #16A34A;
+  --color-warning: #D97706;
+
+  /* 旧 Token 兼容映射 */
+  --color-primary-light: #38BDF8;
+  --color-primary-dark: #0284C7;
+  --color-accent-light: #F97316;
+  --color-text-primary: #0C4A6E;
+  --color-text-secondary: #64748B;
+  --color-text-placeholder: #94A3B8;
+  --color-text-white: #FFFFFF;
+  --color-bg-card: #FFFFFF;
+  --color-bg-grey: #E8F2F8;
+
+  /* 圆角系统 */
+  --radius-xs: 4rpx;
+  --radius-sm: 8rpx;
+  --radius-md: 16rpx;
+  --radius-lg: 24rpx;
+  --radius-xl: 32rpx;
+  --radius-2xl: 40rpx;
+  --radius-round: 999rpx;
+
+  /* 阴影系统 — Aurora 柔和阴影 */
+  --shadow-sm: 0 2rpx 8rpx rgba(14, 165, 233, 0.06), 0 1rpx 2rpx rgba(14, 165, 233, 0.04);
+  --shadow-md: 0 4rpx 16rpx rgba(14, 165, 233, 0.08), 0 2rpx 4rpx rgba(14, 165, 233, 0.04);
+  --shadow-lg: 0 8rpx 32rpx rgba(14, 165, 233, 0.12), 0 4rpx 8rpx rgba(14, 165, 233, 0.06);
+  --shadow-xl: 0 16rpx 48rpx rgba(14, 165, 233, 0.16), 0 8rpx 16rpx rgba(14, 165, 233, 0.08);
+
+  /* 间距系统 — 4px(8rpx) 增量 */
+  --spacing-xs: 8rpx;    /* 4px */
+  --spacing-sm: 16rpx;   /* 8px */
+  --spacing-md: 32rpx;   /* 16px */
+  --spacing-lg: 48rpx;   /* 24px */
+  --spacing-xl: 64rpx;   /* 32px */
+  --spacing-2xl: 96rpx;  /* 48px */
+
+  /* 字体大小 */
+  --font-xs: 20rpx;
+  --font-sm: 24rpx;
+  --font-md: 28rpx;
+  --font-base: 32rpx;    /* 16px 基础 */
+  --font-lg: 32rpx;
+  --font-xl: 36rpx;
+  --font-2xl: 44rpx;
+
+  /* 基础排版 */
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial,
+    sans-serif;
+  font-size: var(--font-base);
+  line-height: 1.5;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ========== 全局重置 ========== */
+view, text, image, navigator, scroll-view, swiper, swiper-item, input, button, form {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+image {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  line-height: inherit;
+}
+
+button::after {
+  border: none;
+}
+
+/* ========== 通用工具类 ========== */
+.container {
+  padding: var(--spacing-lg);
+}
+
+.flex-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.flex-wrap {
+  flex-wrap: wrap;
+}
+
+.flex-1 {
+  flex: 1;
+  min-width: 0;
+}
+
+.text-ellipsis {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.text-ellipsis-2 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ========== 通用卡片 ========== */
+.card {
+  background: var(--color-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1rpx solid var(--color-border);
+  overflow: hidden;
+}
+
+/* ========== 价格样式 ========== */
+.price {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.price-symbol {
+  font-size: var(--font-sm);
+}
+
+.price-original {
+  color: var(--color-text-placeholder);
+  text-decoration: line-through;
+  font-size: var(--font-sm);
+  margin-left: 8rpx;
+}
+
+/* ========== 标签 ========== */
+.tag {
+  display: inline-block;
+  padding: 4rpx 12rpx;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-xs);
+  line-height: 1.5;
+  margin-right: 8rpx;
+}
+
+.tag-primary {
+  background: rgba(14, 165, 233, 0.1);
+  color: var(--color-primary);
+}
+
+.tag-accent {
+  background: rgba(234, 88, 12, 0.1);
+  color: var(--color-accent);
+}
+
+.tag-success {
+  background: rgba(22, 163, 74, 0.1);
+  color: var(--color-success);
+}

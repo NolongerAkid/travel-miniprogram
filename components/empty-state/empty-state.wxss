@@ -1,0 +1,61 @@
+:host {
+  display: block;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 40rpx;
+}
+
+/* CSS 绘制的空状态图标 */
+.empty-image {
+  font-size: 0;
+  width: 160rpx;
+  height: 160rpx;
+  margin-bottom: 32rpx;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--color-muted), rgba(14, 165, 233, 0.06));
+  border-radius: 50%;
+}
+
+.empty-image::before {
+  content: '';
+  width: 60rpx;
+  height: 72rpx;
+  border: 4rpx solid var(--color-border);
+  border-radius: 8rpx;
+  background: var(--color-card);
+  position: relative;
+}
+
+.empty-image::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 30rpx;
+  height: 4rpx;
+  background: var(--color-border);
+  box-shadow: 0 12rpx 0 var(--color-border);
+}
+
+.empty-title {
+  font-size: 30rpx;
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.empty-subtitle {
+  font-size: 24rpx;
+  color: var(--color-muted-fg);
+  margin-top: 14rpx;
+  text-align: center;
+  line-height: 1.6;
+}

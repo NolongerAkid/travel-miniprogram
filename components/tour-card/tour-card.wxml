@@ -1,0 +1,27 @@
+<view class="card" bindtap="onTap">
+  <!-- 封面图 -->
+  <view class="cover-wrap">
+    <image class="cover" src="{{tour.coverImage}}" mode="aspectFill" lazy-load />
+    <view wx:if="{{tour.tags && tour.tags.length}}" class="tags">
+      <text wx:for="{{tour.tags}}" wx:key="*this" class="tag">{{item}}</text>
+    </view>
+    <view wx:if="{{tour.days}}" class="days-badge">{{tour.days}}天{{tour.nights || tour.days - 1}}晚</view>
+  </view>
+
+  <!-- 内容区 -->
+  <view class="content">
+    <text class="title">{{tour.title}}</text>
+    <text wx:if="{{tour.brief}}" class="brief">{{tour.brief}}</text>
+
+    <view class="meta">
+      <view class="meta-left">
+        <text wx:if="{{tour.departure}}" class="departure">{{tour.departure}}出发</text>
+        <text wx:if="{{tour.sales}}" class="sales">已售{{tour.sales}}人</text>
+      </view>
+    </view>
+
+    <view class="bottom">
+      <price price="{{tour.price}}" originalPrice="{{tour.originalPrice}}" />
+    </view>
+  </view>
+</view>

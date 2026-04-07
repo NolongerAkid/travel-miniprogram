@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "精选线路",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "usingComponents": {}
+}

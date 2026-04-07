@@ -1,0 +1,122 @@
+<view class="page">
+  <!-- 顶部用户信息区 -->
+  <view class="header">
+    <view class="header-bg"></view>
+    <view class="user-section">
+      <view class="avatar-wrap" bindtap="onTapAvatar">
+        <image wx:if="{{userInfo.avatarUrl}}" class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill" />
+        <view wx:else class="avatar avatar-placeholder">
+          <view class="avatar-icon"></view>
+        </view>
+      </view>
+      <view class="user-info">
+        <text class="nickname">{{userInfo.nickName}}</text>
+        <view class="member-badge">
+          <view class="member-icon"></view>
+          <text class="member-text">{{userInfo.memberLevel}}</text>
+        </view>
+      </view>
+      <view class="user-id">
+        <text>会员号: {{userInfo.memberId}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 订单快捷入口 -->
+  <view class="order-section">
+    <view class="section-header">
+      <text class="section-title">我的订单</text>
+      <view class="section-more" bindtap="onTapOrder" data-type="all">
+        <text>全部订单</text>
+        <view class="arrow-text"></view>
+      </view>
+    </view>
+    <view class="order-grid">
+      <view class="order-item" bindtap="onTapOrder" data-type="pendingPay">
+        <view class="order-icon-wrap">
+          <view class="order-icon"></view>
+          <view wx:if="{{orderCounts.pendingPay > 0}}" class="order-badge">{{orderCounts.pendingPay}}</view>
+        </view>
+        <text class="order-label">待付款</text>
+      </view>
+      <view class="order-item" bindtap="onTapOrder" data-type="pendingTravel">
+        <view class="order-icon-wrap">
+          <view class="order-icon"></view>
+          <view wx:if="{{orderCounts.pendingTravel > 0}}" class="order-badge">{{orderCounts.pendingTravel}}</view>
+        </view>
+        <text class="order-label">待出行</text>
+      </view>
+      <view class="order-item" bindtap="onTapOrder" data-type="completed">
+        <view class="order-icon-wrap">
+          <view class="order-icon"></view>
+          <view wx:if="{{orderCounts.completed > 0}}" class="order-badge">{{orderCounts.completed}}</view>
+        </view>
+        <text class="order-label">已完成</text>
+      </view>
+      <view class="order-item" bindtap="onTapOrder" data-type="all">
+        <view class="order-icon-wrap">
+          <view class="order-icon"></view>
+          <view wx:if="{{orderCounts.all > 0}}" class="order-badge">{{orderCounts.all}}</view>
+        </view>
+        <text class="order-label">全部订单</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能列表 -->
+  <view class="menu-section">
+    <view
+      class="menu-cell"
+      wx:for="{{menuList}}"
+      wx:key="id"
+      bindtap="onTapMenu"
+      data-item="{{item}}"
+    >
+      <!-- 联系客服用 button -->
+      <button
+        wx:if="{{item.openType === 'contact'}}"
+        class="menu-cell-btn"
+        open-type="contact"
+      >
+        <view class="cell-left">
+          <view class="cell-icon"></view>
+          <text class="cell-title">{{item.title}}</text>
+        </view>
+        <view class="cell-right">
+          <view class="cell-arrow"></view>
+        </view>
+      </button>
+      <!-- 意见反馈用 button -->
+      <button
+        wx:elif="{{item.openType === 'feedback'}}"
+        class="menu-cell-btn"
+        open-type="feedback"
+      >
+        <view class="cell-left">
+          <view class="cell-icon"></view>
+          <text class="cell-title">{{item.title}}</text>
+        </view>
+        <view class="cell-right">
+          <view class="cell-arrow"></view>
+        </view>
+      </button>
+      <!-- 普通菜单项 -->
+      <block wx:else>
+        <view class="cell-left">
+          <view class="cell-icon"></view>
+          <text class="cell-title">{{item.title}}</text>
+        </view>
+        <view class="cell-right">
+          <text wx:if="{{item.badge}}" class="cell-badge">{{item.badge}}</text>
+          <text wx:if="{{item.subtitle}}" class="cell-subtitle">{{item.subtitle}}</text>
+          <view class="cell-arrow"></view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 底部版本号 -->
+  <view class="footer">
+    <text class="version">{{version}}</text>
+  </view>
+</view>

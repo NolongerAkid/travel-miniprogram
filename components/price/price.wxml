@@ -1,0 +1,7 @@
+<view class="price-wrap">
+  <text class="symbol">¥</text>
+  <text class="current-int">{{intPart}}</text>
+  <text wx:if="{{decPart !== '00'}}" class="current-dec">.{{decPart}}</text>
+  <text class="unit">起</text>
+  <text wx:if="{{originalPrice > 0 && originalPrice > price}}" class="original">¥{{originalPrice}}</text>
+</view>

@@ -1,0 +1,777 @@
+/* pages/detail/detail.wxss — Aurora UI */
+
+.page {
+  background: #F0F9FF;
+  min-height: 100vh;
+}
+
+/* ===== 轮播 ===== */
+.banner-swiper {
+  width: 100%;
+  height: 500rpx;
+}
+
+.banner-item {
+  width: 100%;
+  height: 100%;
+}
+
+.banner-count {
+  position: absolute;
+  top: 460rpx;
+  right: 24rpx;
+  background: rgba(14, 165, 233, 0.7);
+  color: #FFFFFF;
+  font-size: 22rpx;
+  padding: 6rpx 18rpx;
+  border-radius: 16rpx;
+  z-index: 10;
+  backdrop-filter: blur(8px);
+}
+
+/* ===== 价格区域 — Accent 色 ===== */
+.price-section {
+  background: linear-gradient(135deg, #EA580C 0%, #F97316 100%);
+  padding: 32rpx 32rpx;
+  margin: -8rpx 0 0;
+  position: relative;
+  z-index: 5;
+}
+
+.price-row {
+  display: flex;
+  align-items: baseline;
+}
+
+.price-symbol {
+  font-size: 30rpx;
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.price-now {
+  font-size: 60rpx;
+  color: #FFFFFF;
+  font-weight: 800;
+  margin-right: 16rpx;
+  line-height: 1;
+}
+
+.price-original {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.65);
+  text-decoration: line-through;
+  margin-right: 16rpx;
+}
+
+.price-discount {
+  background: rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+  font-size: 22rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 16rpx;
+  backdrop-filter: blur(4px);
+}
+
+.sales-row {
+  display: flex;
+  align-items: center;
+  margin-top: 14rpx;
+  gap: 24rpx;
+}
+
+.sales-text,
+.rating-text {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ===== 标题区域 ===== */
+.title-section {
+  background: #FFFFFF;
+  padding: 28rpx 32rpx;
+  margin-bottom: 16rpx;
+  border-radius: 0 0 16rpx 16rpx;
+}
+
+.title-tags {
+  display: flex;
+  gap: 12rpx;
+  margin-bottom: 14rpx;
+}
+
+.title-tag {
+  background: linear-gradient(135deg, #EA580C 0%, #F97316 100%);
+  color: #FFFFFF;
+  font-size: 20rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 6rpx;
+  font-weight: 600;
+}
+
+.title-text {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #0C4A6E;
+  line-height: 1.5;
+}
+
+.title-sub {
+  font-size: 26rpx;
+  color: #64748B;
+  margin-top: 10rpx;
+}
+
+/* ===== 行程亮点 ===== */
+.highlight-section {
+  background: #FFFFFF;
+  padding: 28rpx 32rpx;
+  margin-bottom: 16rpx;
+  border-radius: 16rpx;
+  margin-left: 16rpx;
+  margin-right: 16rpx;
+  box-shadow: 0 4px 20px rgba(14, 165, 233, 0.08);
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #0C4A6E;
+  margin-bottom: 24rpx;
+  padding-left: 16rpx;
+  border-left: 6rpx solid #0EA5E9;
+}
+
+.highlight-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+}
+
+.highlight-item {
+  width: calc(50% - 10rpx);
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 18rpx;
+  background: #F0F9FF;
+  border-radius: 16rpx;
+  border: 1rpx solid #BAE6FD;
+}
+
+.highlight-icon {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* CSS 亮点图标 */
+/* 图标0: 山峰 */
+.hl-css-icon {
+  width: 32rpx;
+  height: 32rpx;
+  position: relative;
+}
+
+.hl-icon-0 {
+  width: 0;
+  height: 0;
+  border-left: 16rpx solid transparent;
+  border-right: 16rpx solid transparent;
+  border-bottom: 28rpx solid rgba(255,255,255,0.9);
+}
+
+.hl-icon-0::after {
+  content: '';
+  position: absolute;
+  left: -6rpx;
+  top: 8rpx;
+  width: 0;
+  height: 0;
+  border-left: 10rpx solid transparent;
+  border-right: 10rpx solid transparent;
+  border-bottom: 18rpx solid rgba(255,255,255,0.6);
+}
+
+/* 图标1: 波浪 */
+.hl-icon-1 {
+  width: 32rpx;
+  height: 8rpx;
+  border-radius: 4rpx;
+  background: rgba(255,255,255,0.9);
+  position: relative;
+}
+
+.hl-icon-1::before {
+  content: '';
+  position: absolute;
+  top: -10rpx;
+  left: 0;
+  width: 32rpx;
+  height: 8rpx;
+  border-radius: 4rpx;
+  background: rgba(255,255,255,0.6);
+}
+
+.hl-icon-1::after {
+  content: '';
+  position: absolute;
+  top: 10rpx;
+  left: 0;
+  width: 32rpx;
+  height: 8rpx;
+  border-radius: 4rpx;
+  background: rgba(255,255,255,0.4);
+}
+
+/* 图标2: 灯笼/建筑 */
+.hl-icon-2 {
+  width: 20rpx;
+  height: 24rpx;
+  border: 4rpx solid rgba(255,255,255,0.9);
+  border-radius: 4rpx;
+  position: relative;
+}
+
+.hl-icon-2::before {
+  content: '';
+  position: absolute;
+  top: -10rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12rpx;
+  height: 6rpx;
+  background: rgba(255,255,255,0.9);
+  border-radius: 3rpx 3rpx 0 0;
+}
+
+.hl-icon-2::after {
+  content: '';
+  position: absolute;
+  bottom: -6rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24rpx;
+  height: 4rpx;
+  background: rgba(255,255,255,0.7);
+}
+
+/* 图标3: 餐具 */
+.hl-icon-3 {
+  width: 6rpx;
+  height: 28rpx;
+  background: rgba(255,255,255,0.9);
+  border-radius: 3rpx;
+  position: relative;
+}
+
+.hl-icon-3::before {
+  content: '';
+  position: absolute;
+  left: -14rpx;
+  top: 0;
+  width: 6rpx;
+  height: 14rpx;
+  border: 3rpx solid rgba(255,255,255,0.9);
+  border-bottom: none;
+  border-radius: 3rpx 3rpx 0 0;
+}
+
+.hl-icon-3::after {
+  content: '';
+  position: absolute;
+  left: 14rpx;
+  top: 0;
+  width: 6rpx;
+  height: 28rpx;
+  background: rgba(255,255,255,0.7);
+  border-radius: 3rpx;
+}
+
+.highlight-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.highlight-name {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #0C4A6E;
+}
+
+.highlight-desc {
+  font-size: 22rpx;
+  color: #64748B;
+  margin-top: 4rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ===== Tab ===== */
+.tab-section {
+  background: #FFFFFF;
+  margin: 0 16rpx 16rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 4px 20px rgba(14, 165, 233, 0.08);
+  overflow: hidden;
+}
+
+.tab-bar {
+  display: flex;
+  border-bottom: 1rpx solid #BAE6FD;
+  position: sticky;
+  top: 0;
+  background: #FFFFFF;
+  z-index: 50;
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 28rpx 0;
+  font-size: 28rpx;
+  color: #64748B;
+  position: relative;
+  transition: all 0.3s;
+  min-height: 44rpx;
+}
+
+.tab-item.active {
+  color: #0EA5E9;
+  font-weight: 700;
+}
+
+.tab-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 56rpx;
+  height: 6rpx;
+  background: linear-gradient(90deg, #0EA5E9, #38BDF8);
+  border-radius: 3rpx;
+}
+
+.tab-content {
+  padding: 28rpx 32rpx;
+}
+
+/* ===== 行程安排 — Primary 色系时间轴 ===== */
+.itinerary-day {
+  display: flex;
+  margin-bottom: 8rpx;
+}
+
+.day-timeline {
+  width: 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  padding-top: 8rpx;
+}
+
+.day-dot {
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0EA5E9, #38BDF8);
+  border: 4rpx solid #BAE6FD;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 4rpx rgba(14, 165, 233, 0.15);
+}
+
+.day-line {
+  width: 3rpx;
+  flex: 1;
+  background: linear-gradient(180deg, #BAE6FD, #E8F2F8);
+  margin-top: 8rpx;
+}
+
+.day-content {
+  flex: 1;
+  padding-left: 20rpx;
+  padding-bottom: 36rpx;
+}
+
+.day-header {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  margin-bottom: 12rpx;
+}
+
+.day-badge {
+  background: linear-gradient(135deg, #0EA5E9 0%, #38BDF8 100%);
+  color: #FFFFFF;
+  font-size: 22rpx;
+  padding: 6rpx 18rpx;
+  border-radius: 20rpx;
+  font-weight: 600;
+}
+
+.day-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #0C4A6E;
+}
+
+.day-desc {
+  font-size: 26rpx;
+  color: #64748B;
+  line-height: 1.7;
+  margin-bottom: 16rpx;
+}
+
+.day-spots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+  margin-bottom: 12rpx;
+}
+
+.day-spot {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  background: #F0F9FF;
+  padding: 8rpx 18rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  color: #0EA5E9;
+  border: 1rpx solid #BAE6FD;
+}
+
+/* CSS 景点圆点 */
+.spot-dot-css {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  background: #0EA5E9;
+  flex-shrink: 0;
+}
+
+.day-meals,
+.day-hotel {
+  font-size: 24rpx;
+  color: #64748B;
+  margin-top: 10rpx;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+/* CSS 餐食图标 */
+.meals-icon-css {
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 50%;
+  border: 3rpx solid #38BDF8;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.meals-icon-css::after {
+  content: '';
+  position: absolute;
+  top: -6rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3rpx;
+  height: 8rpx;
+  background: #38BDF8;
+}
+
+/* CSS 住宿图标 */
+.hotel-icon-css {
+  width: 20rpx;
+  height: 16rpx;
+  border: 3rpx solid #38BDF8;
+  border-radius: 3rpx 3rpx 0 0;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.hotel-icon-css::before {
+  content: '';
+  position: absolute;
+  top: -8rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 12rpx solid transparent;
+  border-right: 12rpx solid transparent;
+  border-bottom: 8rpx solid #38BDF8;
+}
+
+.meals-label,
+.hotel-label {
+  color: #0C4A6E;
+  font-weight: 500;
+}
+
+/* ===== 费用说明 ===== */
+.fee-block {
+  margin-bottom: 36rpx;
+}
+
+.fee-title {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #0C4A6E;
+  margin-bottom: 20rpx;
+}
+
+/* CSS 勾选图标 */
+.fee-icon-css {
+  width: 32rpx;
+  height: 32rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.fee-check-css {
+  background: linear-gradient(135deg, #0EA5E9, #38BDF8);
+}
+
+.fee-check-css::before {
+  content: '';
+  width: 8rpx;
+  height: 14rpx;
+  border-right: 3rpx solid #FFFFFF;
+  border-bottom: 3rpx solid #FFFFFF;
+  transform: rotate(45deg);
+  position: absolute;
+  top: 6rpx;
+}
+
+/* CSS 叉号图标 */
+.fee-cross-css {
+  background: #EA580C;
+}
+
+.fee-cross-css::before,
+.fee-cross-css::after {
+  content: '';
+  position: absolute;
+  width: 14rpx;
+  height: 3rpx;
+  background: #FFFFFF;
+}
+
+.fee-cross-css::before {
+  transform: rotate(45deg);
+}
+
+.fee-cross-css::after {
+  transform: rotate(-45deg);
+}
+
+.fee-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12rpx;
+  font-size: 26rpx;
+  color: #0C4A6E;
+  line-height: 1.7;
+  margin-bottom: 12rpx;
+}
+
+/* CSS 费用圆点 */
+.fee-dot-css {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  margin-top: 14rpx;
+  flex-shrink: 0;
+}
+
+.fee-dot-css.include {
+  background: #0EA5E9;
+}
+
+.fee-dot-css.exclude {
+  background: #EA580C;
+}
+
+/* ===== 预订须知 ===== */
+.notice-block {
+  margin-bottom: 36rpx;
+}
+
+.notice-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #0C4A6E;
+  margin-bottom: 20rpx;
+  padding-left: 16rpx;
+  border-left: 6rpx solid #EA580C;
+}
+
+.notice-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12rpx;
+  font-size: 26rpx;
+  color: #0C4A6E;
+  line-height: 1.7;
+  margin-bottom: 12rpx;
+}
+
+/* CSS 须知箭头 */
+.notice-arrow-css {
+  width: 0;
+  height: 0;
+  border-top: 8rpx solid transparent;
+  border-bottom: 8rpx solid transparent;
+  border-left: 10rpx solid #EA580C;
+  margin-top: 10rpx;
+  flex-shrink: 0;
+}
+
+/* ===== 底部栏 ===== */
+.bottom-placeholder {
+  height: 140rpx;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  padding: 16rpx 24rpx;
+  padding-bottom: calc(16rpx + env(safe-area-inset-bottom));
+  box-shadow: 0 -4rpx 24rpx rgba(14, 165, 233, 0.1);
+  z-index: 100;
+}
+
+.bottom-fav,
+.bottom-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 110rpx;
+  gap: 4rpx;
+  min-height: 44rpx;
+}
+
+/* CSS 心形图标 */
+.fav-heart-css {
+  width: 36rpx;
+  height: 32rpx;
+  position: relative;
+}
+
+.fav-heart-css::before,
+.fav-heart-css::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 18rpx;
+  height: 28rpx;
+  border-radius: 18rpx 18rpx 0 0;
+  background: #BAE6FD;
+}
+
+.fav-heart-css::before {
+  left: 0;
+  transform: rotate(-45deg);
+  transform-origin: bottom right;
+}
+
+.fav-heart-css::after {
+  right: 0;
+  transform: rotate(45deg);
+  transform-origin: bottom left;
+}
+
+.fav-heart-css.heart-filled::before,
+.fav-heart-css.heart-filled::after {
+  background: #EA580C;
+}
+
+.fav-text,
+.contact-text {
+  font-size: 20rpx;
+  color: #64748B;
+}
+
+.fav-active .fav-text {
+  color: #EA580C;
+}
+
+/* CSS 电话图标 */
+.contact-icon-css {
+  width: 28rpx;
+  height: 28rpx;
+  border: 4rpx solid #64748B;
+  border-radius: 8rpx;
+  position: relative;
+}
+
+.contact-icon-css::before {
+  content: '';
+  position: absolute;
+  top: 4rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10rpx;
+  height: 3rpx;
+  background: #64748B;
+  border-radius: 2rpx;
+}
+
+.contact-icon-css::after {
+  content: '';
+  position: absolute;
+  bottom: 3rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  border: 3rpx solid #64748B;
+  background: transparent;
+}
+
+.bottom-book-btn {
+  flex: 1;
+  height: 88rpx;
+  background: linear-gradient(135deg, #0EA5E9 0%, #38BDF8 50%, #0EA5E9 100%);
+  color: #FFFFFF;
+  font-size: 32rpx;
+  font-weight: 700;
+  border-radius: 44rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 24rpx;
+  box-shadow: 0 6rpx 24rpx rgba(14, 165, 233, 0.35);
+  min-height: 44rpx;
+}
+
+.bottom-book-btn:active {
+  opacity: 0.88;
+  transform: scale(0.98);
+}
