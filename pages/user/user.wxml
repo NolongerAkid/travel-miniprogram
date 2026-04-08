@@ -72,11 +72,11 @@
       bindtap="onTapMenu"
       data-item="{{item}}"
     >
-      <!-- 联系客服用 button -->
-      <button
-        wx:if="{{item.openType === 'contact'}}"
-        class="menu-cell-btn"
-        open-type="contact"
+      <!-- 联系客服 -->
+      <view
+        wx:if="{{item.tap === 'openWxService'}}"
+        class="menu-cell-inner"
+        bindtap="openWxService"
       >
         <view class="cell-left">
           <view class="cell-icon"></view>
@@ -85,7 +85,7 @@
         <view class="cell-right">
           <view class="cell-arrow"></view>
         </view>
-      </button>
+      </view>
       <!-- 意见反馈用 button -->
       <button
         wx:elif="{{item.openType === 'feedback'}}"

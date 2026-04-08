@@ -17,7 +17,7 @@ Page({
       { id: 'coupon', icon: '', title: '优惠券', badge: '3张可用', url: '/pages/coupon/coupon' },
       { id: 'traveler', icon: '', title: '出行人管理', url: '/pages/traveler/traveler' },
       { id: 'footprint', icon: '', title: '旅行足迹', subtitle: '已去过12个城市', url: '/pages/footprint/footprint' },
-      { id: 'service', icon: '', title: '联系客服', openType: 'contact' },
+      { id: 'service', icon: '', title: '联系客服', tap: 'openWxService' },
       { id: 'feedback', icon: '', title: '意见反馈', openType: 'feedback' },
       { id: 'about', icon: '', title: '关于我们', url: '/pages/about/about' },
       { id: 'settings', icon: '', title: '设置', url: '/pages/settings/settings' }
@@ -52,11 +52,30 @@ Page({
 
   onTapMenu(e) {
     const item = e.currentTarget.dataset.item;
+    if (item.tap === 'openWxService') {
+      this.openWxService();
+      return;
+    }
     if (item.openType) {
       return;
     }
     if (item.url) {
       wx.navigateTo({ url: item.url });
     }
+  },
+
+  openWxService() {
+    wx.openCustomerServiceChat({
+      extInfo: { url: '' },
+      corpId: '',
+      fail: function () {
+        wx.showModal({
+          title: '联系客服',
+          content: '客服电话：400-888-6666\n服务时间：9:00-21:00',
+          showCancel: false,
+          confirmText: '知道了'
+        })
+      }
+    })
   }
 });

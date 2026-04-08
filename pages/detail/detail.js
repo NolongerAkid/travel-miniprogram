@@ -87,11 +87,21 @@ Page({
   },
 
   onContact: function () {
-    wx.showModal({
-      title: '联系客服',
-      content: '客服电话：400-888-6666\n服务时间：9:00-21:00',
-      showCancel: false,
-      confirmText: '知道了'
+    wx.openCustomerServiceChat({
+      extInfo: { url: '' },
+      corpId: '',
+      showMessageCard: true,
+      sendMessageTitle: this.data.detail.title || '旅游线路咨询',
+      sendMessagePath: '/pages/detail/detail?id=' + this.data.routeId,
+      sendMessageImg: '',
+      fail: function () {
+        wx.showModal({
+          title: '联系客服',
+          content: '客服电话：400-888-6666\n服务时间：9:00-21:00',
+          showCancel: false,
+          confirmText: '知道了'
+        })
+      }
     })
   },
 

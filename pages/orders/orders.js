@@ -133,11 +133,17 @@ Page({
   },
 
   onContactService: function () {
-    wx.showModal({
-      title: '联系客服',
-      content: '客服电话：400-888-6666\n服务时间：9:00-21:00',
-      showCancel: false,
-      confirmText: '知道了'
+    wx.openCustomerServiceChat({
+      extInfo: { url: '' },
+      corpId: '',
+      fail: function () {
+        wx.showModal({
+          title: '联系客服',
+          content: '客服电话：400-888-6666\n服务时间：9:00-21:00',
+          showCancel: false,
+          confirmText: '知道了'
+        });
+      }
     });
   },
 
