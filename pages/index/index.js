@@ -1,4 +1,5 @@
 const app = getApp()
+const api = require('../../utils/api')
 
 Page({
   data: {
@@ -13,20 +14,50 @@ Page({
   },
 
   onLoad() {
-    const { bannerList, categories, tourList, currentCity } = app.globalData
-    // 热门推荐取前5条
-    const hotTours = tourList.filter(t => t.salesCount > 1500)
-    // 特价专区取有较大折扣的
-    const specialTours = tourList.filter(t => (t.originalPrice - t.price) / t.originalPrice > 0.3)
-
     this.setData({
       statusBarHeight: app.globalData.statusBarHeight,
-      currentCity,
-      bannerList,
-      categories,
-      hotTours,
-      specialTours
+      currentCity: app.globalData.currentCity,
+      bannerList: app.globalData.bannerList,
+      categories: app.globalData.categories
     })
+    this.loadHomeData()
+  },
+
+  loadHomeData() {
+    wx.showLoading({ title: '加载中...' })
+    api.getHomeData().then(data => {
+      wx.hideLoading()
+      var hotTours = (data.hotRecommend || data.hotTours || []).map(this.parseTour)
+      var specialTours = (data.specialOffers || data.specialTours || []).map(this.parseTour)
+      // 如果 API 返回了 banners / categories 则覆盖
+      var updates = { hotTours: hotTours, specialTours: specialTours }
+      if (data.banners && data.banners.length) {
+        updates.bannerList = data.banners
+      }
+      if (data.categories && data.categories.length) {
+        updates.categories = data.categories
+      }
+      this.setData(updates)
+    }).catch(err => {
+      wx.hideLoading()
+      wx.showToast({ title: '加载失败: ' + (err || '网络异常'), icon: 'none' })
+      console.error('getHomeData error:', err)
+    })
+  },
+
+  // 解析后端返回的 JSON 字符串字段
+  parseTour(tour) {
+    if (!tour) return tour
+    if (tour.original_price !== undefined) tour.originalPrice = tour.original_price
+    if (tour.cover_color !== undefined) tour.coverImage = tour.cover_color
+    if (tour.sales_count !== undefined) tour.salesCount = tour.sales_count
+    try {
+      if (typeof tour.tags === 'string') tour.tags = JSON.parse(tour.tags)
+    } catch (e) {}
+    try {
+      if (typeof tour.itinerary === 'string') tour.itinerary = JSON.parse(tour.itinerary)
+    } catch (e) {}
+    return tour
   },
 
   onBannerChange(e) {

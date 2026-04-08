@@ -1,50 +1,7 @@
 // pages/booking/booking.js
+var api = require('../../utils/api')
 
-// Mock 线路数据
-const mockRoutes = {
-  '1': {
-    id: '1',
-    title: '丽江大理双城5日深度游',
-    price: 2980,
-    days: 5,
-    departure: '昆明',
-    coverColor: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)'
-  },
-  '2': {
-    id: '2',
-    title: '张家界凤凰古城4日精华游',
-    price: 2580,
-    days: 4,
-    departure: '长沙',
-    coverColor: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)'
-  },
-  '3': {
-    id: '3',
-    title: '三亚亚龙湾6日度假之旅',
-    price: 3680,
-    days: 6,
-    departure: '三亚',
-    coverColor: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)'
-  },
-  '4': {
-    id: '4',
-    title: '成都九寨沟黄龙7日游',
-    price: 3280,
-    days: 7,
-    departure: '成都',
-    coverColor: 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)'
-  },
-  '5': {
-    id: '5',
-    title: '西安兵马俑华山3日游',
-    price: 1880,
-    days: 3,
-    departure: '西安',
-    coverColor: 'linear-gradient(135deg, #fa709a 0%, #fee140 100%)'
-  }
-};
-
-// Mock 优惠券数据
+// Mock 优惠券数据（优惠券暂不从API获取）
 const mockCoupons = [
   { id: 'c1', name: '新人专享券', discount: 200, minAmount: 2000, expire: '2026-05-01', selected: false },
   { id: 'c2', name: '春季出游券', discount: 150, minAmount: 1500, expire: '2026-04-30', selected: false },
@@ -54,6 +11,7 @@ const mockCoupons = [
 Page({
   data: {
     routeInfo: null,
+    loading: true,
     // 日期相关
     dateList: [],
     selectedDateIndex: -1,
@@ -80,19 +38,39 @@ Page({
   },
 
   onLoad(options) {
-    const routeId = options.id || '1';
-    const routeInfo = mockRoutes[routeId] || mockRoutes['1'];
-    const dateList = this.generateDateList();
-    const coupons = JSON.parse(JSON.stringify(mockCoupons));
-    const childPrice = Math.round(routeInfo.price * 0.5);
+    var routeId = options.id || '1';
+    var dateList = this.generateDateList();
+    var coupons = JSON.parse(JSON.stringify(mockCoupons));
 
-    this.setData({
-      routeInfo,
-      dateList,
-      coupons,
-      childPrice
-    });
-    this.calcPrice();
+    this.setData({ dateList: dateList, coupons: coupons })
+    this.loadRouteInfo(routeId)
+  },
+
+  loadRouteInfo: function (id) {
+    var that = this
+    wx.showLoading({ title: '加载中...' })
+    this.setData({ loading: true })
+
+    api.getTourDetail(id).then(function (data) {
+      wx.hideLoading()
+      // 解析 JSON 字符串字段
+      try { if (typeof data.tags === 'string') data.tags = JSON.parse(data.tags) } catch (e) {}
+      // 兼容下划线字段名
+      if (data.original_price && !data.originalPrice) data.originalPrice = data.original_price
+
+      var childPrice = Math.round(data.price * 0.5)
+      that.setData({
+        routeInfo: data,
+        childPrice: childPrice,
+        loading: false
+      })
+      that.calcPrice()
+    }).catch(function (err) {
+      wx.hideLoading()
+      that.setData({ loading: false })
+      wx.showToast({ title: '加载线路信息失败: ' + (err || '网络异常'), icon: 'none' })
+      console.error('loadRouteInfo error:', err)
+    })
   },
 
   // 生成未来30天日期
@@ -297,18 +275,35 @@ Page({
       confirmColor: '#EA580C',
       success: function(res) {
         if (res.confirm) {
-          wx.showLoading({ title: '支付中...' });
-          setTimeout(function() {
+          wx.showLoading({ title: '提交订单中...' });
+
+          var orderData = {
+            tourId: that.data.routeInfo.id,
+            tourTitle: that.data.routeInfo.title,
+            date: that.data.selectedDate,
+            adultCount: that.data.adultCount,
+            childCount: that.data.childCount,
+            travelers: that.data.travelers,
+            remark: that.data.remark,
+            totalPrice: that.data.totalPrice,
+            couponDiscount: that.data.couponDiscount
+          };
+
+          api.createOrder(orderData).then(function (data) {
             wx.hideLoading();
             wx.showToast({
-              title: '支付成功',
+              title: '下单成功',
               icon: 'success',
               duration: 1500
             });
             setTimeout(function() {
               wx.redirectTo({ url: '/pages/orders/orders' });
             }, 1500);
-          }, 1000);
+          }).catch(function (err) {
+            wx.hideLoading();
+            wx.showToast({ title: '下单失败: ' + (err || '网络异常'), icon: 'none' });
+            console.error('createOrder error:', err);
+          });
         }
       }
     });
