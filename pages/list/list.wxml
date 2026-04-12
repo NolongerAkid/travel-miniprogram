@@ -62,7 +62,8 @@
   <!-- 线路列表 -->
   <view class="route-list" wx:if="{{filteredList.length > 0}}">
     <view class="route-card" wx:for="{{filteredList}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
-      <view class="card-image" style="background: {{item.coverGradient}};">
+      <view class="card-image" style="{{item.hasCoverImage ? '' : 'background: ' + item.coverGradient + ';'}}">
+        <image wx:if="{{item.hasCoverImage}}" src="{{item.coverImage}}" mode="aspectFill" style="width:100%;height:100%;display:block;" />
         <view class="card-days-badge">{{item.days}}天{{item.nights}}晚</view>
         <view class="card-tags-overlay">
           <text class="card-tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
@@ -77,9 +78,9 @@
         </view>
         <view class="card-bottom">
           <view class="card-price-wrap">
-            <text class="card-price-symbol">&#xA5;</text>
+            <text class="card-price-symbol">¥</text>
             <text class="card-price">{{item.price}}</text>
-            <text class="card-original-price">&#xA5;{{item.originalPrice}}</text>
+            <text class="card-original-price">¥{{item.originalPrice}}</text>
           </view>
           <view class="card-rating">
             <view class="rating-star-css"></view>

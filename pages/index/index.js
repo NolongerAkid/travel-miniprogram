@@ -49,8 +49,15 @@ Page({
   parseTour(tour) {
     if (!tour) return tour
     if (tour.original_price !== undefined) tour.originalPrice = tour.original_price
-    if (tour.cover_color !== undefined) tour.coverImage = tour.cover_color
     if (tour.sales_count !== undefined) tour.salesCount = tour.sales_count
+    // 封面图片：优先使用上传的图片，否则用渐变色
+    if (tour.cover_image) {
+      tour.coverImage = api.BASE_ROOT + tour.cover_image
+      tour.hasCoverImage = true
+    } else if (tour.cover_color !== undefined) {
+      tour.coverImage = tour.cover_color
+      tour.hasCoverImage = false
+    }
     try {
       if (typeof tour.tags === 'string') tour.tags = JSON.parse(tour.tags)
     } catch (e) {}
@@ -65,7 +72,7 @@ Page({
   },
 
   onSearchFocus() {
-    wx.navigateTo({ url: '/pages/list/list?focus=1' })
+    wx.switchTab({ url: '/pages/list/list' })
   },
 
   onCityTap() {

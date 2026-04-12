@@ -22,26 +22,26 @@
     <view class="order-card" wx:for="{{filteredOrders}}" wx:key="id">
       <!-- 订单头部 -->
       <view class="order-header">
-        <text class="order-id">{{item.id}}</text>
+        <text class="order-id">{{item.order_no}}</text>
         <text class="order-status status-{{item.status}}">{{item.statusText}}</text>
       </view>
 
       <!-- 订单内容 -->
       <view class="order-body">
-        <view class="order-cover" style="background: {{item.coverColor}};"></view>
+        <view class="order-cover" style="background: {{item.cover_color || 'linear-gradient(135deg, #0EA5E9, #38BDF8)'}};"></view>
         <view class="order-info">
-          <text class="order-title">{{item.routeTitle}}</text>
+          <text class="order-title">{{item.tour_title}}</text>
           <view class="order-detail-row">
             <text class="order-detail-label">出行日期</text>
-            <text class="order-detail-value">{{item.date}}</text>
+            <text class="order-detail-value">{{item.travel_date}}</text>
           </view>
           <view class="order-detail-row">
             <text class="order-detail-label">出行人数</text>
-            <text class="order-detail-value">成人x{{item.adultCount}}<text wx:if="{{item.childCount > 0}}"> 儿童x{{item.childCount}}</text></text>
+            <text class="order-detail-value">成人x{{item.adult_count}}<text wx:if="{{item.child_count > 0}}"> 儿童x{{item.child_count}}</text></text>
           </view>
           <view class="order-price-row">
             <text class="order-price-symbol">¥</text>
-            <text class="order-price">{{item.totalPrice}}</text>
+            <text class="order-price">{{item.total_price}}</text>
           </view>
         </view>
       </view>
@@ -61,11 +61,11 @@
         <!-- 已完成 -->
         <block wx:elif="{{item.status === 'completed'}}">
           <view class="action-btn btn-outline" data-id="{{item.id}}" bindtap="onReview">去评价</view>
-          <view class="action-btn btn-primary" data-id="{{item.id}}" bindtap="onRebook">再次预订</view>
+          <view class="action-btn btn-primary" data-id="{{item.id}}" data-tour-id="{{item.tour_id}}" bindtap="onRebook">再次预订</view>
         </block>
         <!-- 已取消 -->
         <block wx:elif="{{item.status === 'cancelled'}}">
-          <view class="action-btn btn-primary" data-id="{{item.id}}" bindtap="onRebook">重新预订</view>
+          <view class="action-btn btn-primary" data-id="{{item.id}}" data-tour-id="{{item.tour_id}}" bindtap="onRebook">重新预订</view>
         </block>
       </view>
     </view>

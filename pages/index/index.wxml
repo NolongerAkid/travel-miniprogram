@@ -102,10 +102,11 @@
           bindtap="onTourTap"
           data-id="{{item.id}}"
         >
-          <!-- 封面用渐变色占位 -->
-          <view class="hot-cover" style="background: {{item.coverImage}};">
+          <!-- 封面 -->
+          <view class="hot-cover" style="{{item.hasCoverImage ? '' : 'background: ' + item.coverImage + ';'}}">
+            <image wx:if="{{item.hasCoverImage}}" src="{{item.coverImage}}" mode="aspectFill" class="hot-cover-img" />
             <view class="hot-cover-overlay">
-              <text class="hot-duration">{{item.duration}}</text>
+              <text class="hot-duration">{{item.duration}}天{{item.duration - 1}}晚</text>
             </view>
             <view class="hot-rating">
               <view class="css-icon icon-star"></view>
@@ -153,7 +154,8 @@
         data-id="{{item.id}}"
       >
         <!-- 左侧封面 -->
-        <view class="special-cover" style="background: {{item.coverImage}};">
+        <view class="special-cover" style="{{item.hasCoverImage ? '' : 'background: ' + item.coverImage + ';'}}">
+          <image wx:if="{{item.hasCoverImage}}" src="{{item.coverImage}}" mode="aspectFill" class="special-cover-img" />
           <view class="special-badge" wx:if="{{index < 2}}">
             <text>限时抢</text>
           </view>

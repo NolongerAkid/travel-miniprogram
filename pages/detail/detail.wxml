@@ -1,8 +1,9 @@
 <view class="page">
   <!-- 顶部轮播 -->
   <swiper class="banner-swiper" indicator-dots="{{true}}" autoplay="{{true}}" interval="{{4000}}" circular="{{true}}" indicator-color="rgba(255,255,255,0.4)" indicator-active-color="#fff">
-    <swiper-item wx:for="{{detail.banners}}" wx:key="index">
-      <view class="banner-item" style="background: {{item}};"></view>
+    <swiper-item wx:for="{{detail.banners}}" wx:key="*this">
+      <image wx:if="{{detail.hasBannerImages}}" src="{{item}}" mode="aspectFill" class="banner-item banner-img" />
+      <view wx:else class="banner-item" style="background: {{item}};"></view>
     </swiper-item>
   </swiper>
   <view class="banner-count">{{detail.banners.length}}张</view>
@@ -10,9 +11,9 @@
   <!-- 价格区域 -->
   <view class="price-section">
     <view class="price-row">
-      <text class="price-symbol">&#xA5;</text>
+      <text class="price-symbol">¥</text>
       <text class="price-now">{{detail.price}}</text>
-      <text class="price-original">&#xA5;{{detail.originalPrice}}</text>
+      <text class="price-original">¥{{detail.originalPrice}}</text>
       <view class="price-discount">省{{detail.originalPrice - detail.price}}元</view>
     </view>
     <view class="sales-row">

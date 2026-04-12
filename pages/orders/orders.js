@@ -114,13 +114,14 @@ Page({
       success: function (res) {
         if (res.confirm) {
           wx.showLoading({ title: '支付中...' });
-          api.updateOrderStatus(id, 'pending_travel').then(function () {
+          // 调用真实支付流程（开发环境自动走模拟支付）
+          api.requestPayment(id).then(function () {
             wx.hideLoading()
             wx.showToast({ title: '支付成功', icon: 'success' });
             that.loadOrders()
           }).catch(function (err) {
             wx.hideLoading()
-            wx.showToast({ title: '支付失败: ' + (err || '网络异常'), icon: 'none' })
+            wx.showToast({ title: err || '支付失败', icon: 'none' })
             console.error('payOrder error:', err)
           })
         }
@@ -129,7 +130,19 @@ Page({
   },
 
   onViewDetail: function (e) {
-    wx.showToast({ title: '查看详情', icon: 'none' });
+    var id = e.currentTarget.dataset.id;
+    var order = null;
+    var orders = this.data.orders;
+    for (var i = 0; i < orders.length; i++) {
+      if (orders[i].id === id) { order = orders[i]; break; }
+    }
+    if (!order) return;
+    var info = '订单号: ' + (order.order_no || '') + '\n'
+      + '线路: ' + (order.tour_title || '-') + '\n'
+      + '出行日期: ' + (order.travel_date || '-') + '\n'
+      + '人数: ' + (order.adult_count || 1) + '大' + (order.child_count || 0) + '小\n'
+      + '金额: ¥' + (order.total_price || 0);
+    wx.showModal({ title: '订单详情', content: info, showCancel: false });
   },
 
   onContactService: function () {
@@ -152,6 +165,11 @@ Page({
   },
 
   onRebook: function (e) {
-    wx.navigateTo({ url: '/pages/booking/booking?id=1' });
+    var tourId = e.currentTarget.dataset.tourId || e.currentTarget.dataset.id;
+    if (tourId) {
+      wx.navigateTo({ url: '/pages/booking/booking?id=' + tourId });
+    } else {
+      wx.switchTab({ url: '/pages/list/list' });
+    }
   }
 });

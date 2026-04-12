@@ -71,8 +71,28 @@ Page({
     if (!tour) return tour
     // snake_case → camelCase
     if (tour.original_price !== undefined) tour.originalPrice = tour.original_price
-    if (tour.cover_color !== undefined) tour.coverImage = tour.cover_color
-    if (tour.sales_count !== undefined) tour.salesCount = tour.sales_count
+    if (tour.sales_count !== undefined) {
+      tour.salesCount = tour.sales_count
+      tour.sales = tour.sales_count
+    }
+    // duration → days/nights
+    if (tour.duration && !tour.days) {
+      tour.days = tour.duration
+      tour.nights = tour.duration - 1
+    }
+    // subtitle → description (for list card)
+    if (tour.subtitle && !tour.description) {
+      tour.description = tour.subtitle
+    }
+    // 封面图片：优先使用上传的图片
+    if (tour.cover_image) {
+      tour.coverImage = api.BASE_ROOT + tour.cover_image
+      tour.hasCoverImage = true
+    } else if (tour.cover_color !== undefined) {
+      tour.coverImage = tour.cover_color
+      tour.coverGradient = tour.cover_color
+      tour.hasCoverImage = false
+    }
     try { if (typeof tour.tags === 'string') tour.tags = JSON.parse(tour.tags) } catch (e) {}
     try { if (typeof tour.itinerary === 'string') tour.itinerary = JSON.parse(tour.itinerary) } catch (e) {}
     return tour

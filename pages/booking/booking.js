@@ -269,36 +269,58 @@ Page({
     var that = this;
 
     wx.showModal({
-      title: '确认支付',
-      content: '订单总额 ¥' + that.data.totalPrice + '，确认支付？',
-      confirmText: '确认支付',
+      title: '确认下单',
+      content: '订单总额 ¥' + that.data.totalPrice + '，确认提交订单？',
+      confirmText: '提交订单',
       confirmColor: '#EA580C',
       success: function(res) {
         if (res.confirm) {
           wx.showLoading({ title: '提交订单中...' });
 
+          var firstTraveler = that.data.travelers[0] || {};
           var orderData = {
-            tourId: that.data.routeInfo.id,
-            tourTitle: that.data.routeInfo.title,
-            date: that.data.selectedDate,
-            adultCount: that.data.adultCount,
-            childCount: that.data.childCount,
+            customer_name: firstTraveler.name,
+            phone: firstTraveler.phone,
+            tour_id: that.data.routeInfo.id,
+            tour_title: that.data.routeInfo.title,
+            travel_date: that.data.selectedDate,
+            adult_count: that.data.adultCount,
+            child_count: that.data.childCount,
             travelers: that.data.travelers,
             remark: that.data.remark,
-            totalPrice: that.data.totalPrice,
-            couponDiscount: that.data.couponDiscount
+            total_price: that.data.totalPrice
           };
 
-          api.createOrder(orderData).then(function (data) {
+          api.createOrder(orderData).then(function (order) {
             wx.hideLoading();
-            wx.showToast({
-              title: '下单成功',
-              icon: 'success',
-              duration: 1500
+            var orderId = order.id;
+
+            // 创建订单成功后发起支付
+            wx.showLoading({ title: '发起支付...' });
+            api.requestPayment(orderId).then(function () {
+              wx.hideLoading();
+              wx.showToast({
+                title: '支付成功',
+                icon: 'success',
+                duration: 1500
+              });
+              setTimeout(function() {
+                wx.redirectTo({ url: '/pages/orders/orders' });
+              }, 1500);
+            }).catch(function (err) {
+              wx.hideLoading();
+              // 支付失败但订单已创建，跳转到订单列表
+              wx.showModal({
+                title: '支付未完成',
+                content: '订单已创建，您可以稍后在订单列表中完成支付。',
+                showCancel: false,
+                confirmText: '查看订单',
+                success: function () {
+                  wx.redirectTo({ url: '/pages/orders/orders' });
+                }
+              });
+              console.error('payment error:', err);
             });
-            setTimeout(function() {
-              wx.redirectTo({ url: '/pages/orders/orders' });
-            }, 1500);
           }).catch(function (err) {
             wx.hideLoading();
             wx.showToast({ title: '下单失败: ' + (err || '网络异常'), icon: 'none' });

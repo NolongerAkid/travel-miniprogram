@@ -50,15 +50,50 @@ Page({
     if (detail.cost_exclude && !detail.costExclude) detail.costExclude = detail.cost_exclude
     if (detail.cancel_policy && !detail.cancelPolicy) detail.cancelPolicy = detail.cancel_policy
     if (detail.original_price && !detail.originalPrice) detail.originalPrice = detail.original_price
-    if (detail.sales_count && !detail.salesCount) detail.salesCount = detail.sales_count
+    if (detail.sales_count !== undefined && !detail.sales) detail.sales = detail.sales_count
+    if (detail.notices && !detail.notes) detail.notes = detail.notices
 
+    // duration → days/nights
+    if (detail.duration && !detail.days) {
+      detail.days = detail.duration
+      detail.nights = detail.duration - 1
+    }
+
+    // cancelPolicy/notes: 如果是字符串则拆分为数组（wxml 用 wx:for 遍历）
+    if (typeof detail.cancelPolicy === 'string') {
+      detail.cancelPolicy = detail.cancelPolicy.split(/[；\n]/).filter(function (s) { return s.trim() })
+    }
+    if (typeof detail.notes === 'string') {
+      detail.notes = detail.notes.split(/[。\n]/).filter(function (s) { return s.trim() }).map(function (s) { return s + '。' })
+    }
+
+    // itinerary: desc → description 兼容
+    if (Array.isArray(detail.itinerary)) {
+      detail.itinerary = detail.itinerary.map(function (item) {
+        if (item.desc && !item.description) item.description = item.desc
+        return item
+      })
+    }
+
+    // 封面图片处理
+    if (detail.cover_image) {
+      detail.coverImageUrl = api.BASE_ROOT + detail.cover_image
+    }
     // 确保 banners 有默认值
     if (!detail.banners || !detail.banners.length) {
-      detail.banners = [
-        'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-        'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
-        'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)'
-      ]
+      if (detail.coverImageUrl) {
+        detail.banners = [detail.coverImageUrl]
+        detail.hasBannerImages = true
+      } else {
+        detail.banners = [
+          'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+          'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+          'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)'
+        ]
+        detail.hasBannerImages = false
+      }
+    } else {
+      detail.hasBannerImages = true
     }
     // 确保 highlights 有默认值
     if (!detail.highlights || !detail.highlights.length) {

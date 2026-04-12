@@ -13,14 +13,14 @@ Page({
       all: 8
     },
     menuList: [
-      { id: 'favorite', icon: '', title: '我的收藏', url: '/pages/favorite/favorite' },
-      { id: 'coupon', icon: '', title: '优惠券', badge: '3张可用', url: '/pages/coupon/coupon' },
-      { id: 'traveler', icon: '', title: '出行人管理', url: '/pages/traveler/traveler' },
-      { id: 'footprint', icon: '', title: '旅行足迹', subtitle: '已去过12个城市', url: '/pages/footprint/footprint' },
+      { id: 'favorite', icon: '', title: '我的收藏', tap: 'comingSoon' },
+      { id: 'coupon', icon: '', title: '优惠券', badge: '3张可用', tap: 'comingSoon' },
+      { id: 'traveler', icon: '', title: '出行人管理', tap: 'comingSoon' },
+      { id: 'footprint', icon: '', title: '旅行足迹', tap: 'comingSoon' },
       { id: 'service', icon: '', title: '联系客服', tap: 'openWxService' },
       { id: 'feedback', icon: '', title: '意见反馈', openType: 'feedback' },
-      { id: 'about', icon: '', title: '关于我们', url: '/pages/about/about' },
-      { id: 'settings', icon: '', title: '设置', url: '/pages/settings/settings' }
+      { id: 'about', icon: '', title: '关于我们', tap: 'comingSoon' },
+      { id: 'settings', icon: '', title: '设置', tap: 'comingSoon' }
     ],
     version: 'v1.0.0'
   },
@@ -42,16 +42,20 @@ Page({
   },
 
   onTapAvatar() {
-    wx.navigateTo({ url: '/pages/profile/profile' });
+    wx.showToast({ title: '功能开发中', icon: 'none' });
   },
 
   onTapOrder(e) {
     const type = e.currentTarget.dataset.type;
-    wx.navigateTo({ url: `/pages/orders/orders?type=${type}` });
+    wx.switchTab({ url: '/pages/orders/orders' });
   },
 
   onTapMenu(e) {
     const item = e.currentTarget.dataset.item;
+    if (item.tap === 'comingSoon') {
+      wx.showToast({ title: '功能开发中', icon: 'none' });
+      return;
+    }
     if (item.tap === 'openWxService') {
       this.openWxService();
       return;

@@ -586,6 +586,11 @@
   width: 340rpx;
   height: 220rpx;
   position: relative;
+  overflow: hidden;
+}
+.hot-cover-img {
+  width: 100%;
+  height: 100%;
 }
 
 .hot-cover-overlay {
@@ -703,6 +708,11 @@
   height: 220rpx;
   flex-shrink: 0;
   position: relative;
+  overflow: hidden;
+}
+.special-cover-img {
+  width: 100%;
+  height: 100%;
 }
 
 .special-badge {
