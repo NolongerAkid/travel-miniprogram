@@ -71,7 +71,7 @@ Page({
   openWxService() {
     wx.openCustomerServiceChat({
       extInfo: { url: '' },
-      corpId: '',
+      corpId: 'wwac95061aa6ec2b2d',
       fail: function () {
         wx.showModal({
           title: '联系客服',

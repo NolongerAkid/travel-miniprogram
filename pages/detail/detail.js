@@ -124,7 +124,7 @@ Page({
   onContact: function () {
     wx.openCustomerServiceChat({
       extInfo: { url: '' },
-      corpId: '',
+      corpId: 'wwac95061aa6ec2b2d',
       showMessageCard: true,
       sendMessageTitle: this.data.detail.title || '旅游线路咨询',
       sendMessagePath: '/pages/detail/detail?id=' + this.data.routeId,
