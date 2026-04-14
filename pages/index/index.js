@@ -29,14 +29,31 @@ Page({
       wx.hideLoading()
       var hotTours = (data.hotRecommend || data.hotTours || []).map(this.parseTour)
       var specialTours = (data.specialOffers || data.specialTours || []).map(this.parseTour)
-      // 如果 API 返回了 banners / categories 则覆盖
       var updates = { hotTours: hotTours, specialTours: specialTours }
+
+      // 将 API banners 数据转换为模板所需的格式
       if (data.banners && data.banners.length) {
-        updates.bannerList = data.banners
+        updates.bannerList = data.banners.map(b => {
+          var item = { id: b.id, title: b.title, subtitle: b.subtitle }
+          // cover_image → image（完整 URL）
+          if (b.cover_image) {
+            item.image = api.BASE_ROOT + b.cover_image
+          }
+          // cover_color "c1,c2" → color1 / color2
+          if (b.cover_color) {
+            var colors = b.cover_color.split(',')
+            item.color1 = colors[0] || '#0EA5E9'
+            item.color2 = colors[1] || '#38BDF8'
+          } else {
+            item.color1 = '#0EA5E9'
+            item.color2 = '#38BDF8'
+          }
+          if (b.price) item.price = b.price
+          if (b.original_price) item.originalPrice = b.original_price
+          return item
+        })
       }
-      if (data.categories && data.categories.length) {
-        updates.categories = data.categories
-      }
+      // 不覆盖 globalData 的 categories（API 返回的是纯字符串数组，缺少 iconType）
       this.setData(updates)
     }).catch(err => {
       wx.hideLoading()
@@ -54,8 +71,8 @@ Page({
     if (tour.cover_image) {
       tour.coverImage = api.BASE_ROOT + tour.cover_image
       tour.hasCoverImage = true
-    } else if (tour.cover_color !== undefined) {
-      tour.coverImage = tour.cover_color
+    } else if (tour.cover_color) {
+      tour.coverImage = 'linear-gradient(135deg, ' + tour.cover_color + ')'
       tour.hasCoverImage = false
     }
     try {

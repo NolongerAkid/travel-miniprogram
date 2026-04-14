@@ -57,6 +57,14 @@ Page({
         if (!o.statusText && o.status) {
           o.statusText = statusTextMap[o.status] || o.status
         }
+        // 封面图片：优先使用上传的图片
+        if (o.tour_cover_image) {
+          o.coverImage = api.BASE_ROOT + o.tour_cover_image
+        }
+        // 渐变色兜底
+        if (o.tour_cover_color) {
+          o.coverGradient = 'linear-gradient(135deg, ' + o.tour_cover_color + ')'
+        }
         return o
       })
       that.setData({

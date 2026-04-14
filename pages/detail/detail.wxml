@@ -2,7 +2,7 @@
   <!-- 顶部轮播 -->
   <swiper class="banner-swiper" indicator-dots="{{true}}" autoplay="{{true}}" interval="{{4000}}" circular="{{true}}" indicator-color="rgba(255,255,255,0.4)" indicator-active-color="#fff">
     <swiper-item wx:for="{{detail.banners}}" wx:key="*this">
-      <image wx:if="{{detail.hasBannerImages}}" src="{{item}}" mode="aspectFill" class="banner-item banner-img" />
+      <image wx:if="{{detail.hasBannerImages}}" src="{{item}}" mode="aspectFill" class="banner-item banner-img" lazy-load="{{true}}" />
       <view wx:else class="banner-item" style="background: {{item}};"></view>
     </swiper-item>
   </swiper>

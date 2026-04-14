@@ -28,7 +28,9 @@
 
       <!-- 订单内容 -->
       <view class="order-body">
-        <view class="order-cover" style="background: {{item.cover_color || 'linear-gradient(135deg, #0EA5E9, #38BDF8)'}};"></view>
+        <view class="order-cover" style="background: {{item.coverGradient || 'linear-gradient(135deg, #0EA5E9, #38BDF8)'}};">
+          <image wx:if="{{item.coverImage}}" src="{{item.coverImage}}" mode="aspectFill" class="order-cover-img" />
+        </view>
         <view class="order-info">
           <text class="order-title">{{item.tour_title}}</text>
           <view class="order-detail-row">

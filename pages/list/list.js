@@ -88,9 +88,10 @@ Page({
     if (tour.cover_image) {
       tour.coverImage = api.BASE_ROOT + tour.cover_image
       tour.hasCoverImage = true
-    } else if (tour.cover_color !== undefined) {
-      tour.coverImage = tour.cover_color
-      tour.coverGradient = tour.cover_color
+    } else if (tour.cover_color) {
+      var gradient = 'linear-gradient(135deg, ' + tour.cover_color + ')'
+      tour.coverImage = gradient
+      tour.coverGradient = gradient
       tour.hasCoverImage = false
     }
     try { if (typeof tour.tags === 'string') tour.tags = JSON.parse(tour.tags) } catch (e) {}

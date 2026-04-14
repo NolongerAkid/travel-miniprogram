@@ -63,7 +63,7 @@
   <view class="route-list" wx:if="{{filteredList.length > 0}}">
     <view class="route-card" wx:for="{{filteredList}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
       <view class="card-image" style="{{item.hasCoverImage ? '' : 'background: ' + item.coverGradient + ';'}}">
-        <image wx:if="{{item.hasCoverImage}}" src="{{item.coverImage}}" mode="aspectFill" style="width:100%;height:100%;display:block;" />
+        <image wx:if="{{item.hasCoverImage}}" src="{{item.coverImage}}" mode="aspectFill" style="width:100%;height:100%;display:block;" lazy-load="{{true}}" />
         <view class="card-days-badge">{{item.days}}天{{item.nights}}晚</view>
         <view class="card-tags-overlay">
           <text class="card-tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>

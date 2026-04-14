@@ -52,12 +52,11 @@ App({
 
     // 分类数据 — iconType 用于 CSS 图标绘制
     categories: [
-      { id: 1, name: '国内游', iconType: 'mountain' },
-      { id: 2, name: '出境游', iconType: 'plane' },
-      { id: 3, name: '周边游', iconType: 'location' },
+      { id: 1, name: '火车游', iconType: 'train' },
+      { id: 2, name: '飞机游', iconType: 'plane' },
+      { id: 3, name: '短线游', iconType: 'location' },
       { id: 4, name: '主题游', iconType: 'camera' },
-      { id: 5, name: '签证', iconType: 'document' },
-      { id: 6, name: '定制游', iconType: 'diamond' }
+      { id: 5, name: '定制游', iconType: 'diamond' }
     ]
   }
 })
