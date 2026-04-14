@@ -86,9 +86,9 @@ Page({
         detail.hasBannerImages = true
       } else {
         detail.banners = [
-          'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-          'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
-          'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)'
+          'linear-gradient(135deg, #1D1D1F 0%, #3A3A3C 100%)',
+          'linear-gradient(135deg, #2C2C2E 0%, #48484A 100%)',
+          'linear-gradient(135deg, #3A3A3C 0%, #1D1D1F 100%)'
         ]
         detail.hasBannerImages = false
       }
@@ -98,13 +98,17 @@ Page({
     // 确保 highlights 有默认值
     if (!detail.highlights || !detail.highlights.length) {
       detail.highlights = [
-        { title: '精选景点', desc: '当地必游景点', color: 'linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%)' },
-        { title: '品质住宿', desc: '精选星级酒店', color: 'linear-gradient(135deg, #38BDF8 0%, #0EA5E9 100%)' },
-        { title: '舒适交通', desc: '全程空调旅游车', color: 'linear-gradient(135deg, #EA580C 0%, #F97316 100%)' },
-        { title: '地道美食', desc: '当地特色餐食', color: 'linear-gradient(135deg, #0EA5E9 0%, #38BDF8 100%)' }
+        { title: '精选景点', desc: '当地必游景点', color: 'linear-gradient(135deg, #007AFF 0%, #5856D6 100%)' },
+        { title: '品质住宿', desc: '精选星级酒店', color: 'linear-gradient(135deg, #34C759 0%, #30D158 100%)' },
+        { title: '舒适交通', desc: '全程空调旅游车', color: 'linear-gradient(135deg, #FF6B35 0%, #FF9500 100%)' },
+        { title: '地道美食', desc: '当地特色餐食', color: 'linear-gradient(135deg, #5AC8FA 0%, #007AFF 100%)' }
       ]
     }
     return detail
+  },
+
+  onBack: function () {
+    wx.navigateBack()
   },
 
   switchTab: function (e) {

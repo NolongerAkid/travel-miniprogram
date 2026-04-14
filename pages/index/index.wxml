@@ -1,19 +1,19 @@
-<!-- 首页 -->
+<!-- 首页 — Apple Bento Grid -->
 <view class="page">
 
-  <!-- 自定义导航栏 -->
-  <view class="nav-bar" style="padding-top: {{statusBarHeight}}px;">
+  <!-- 自定义导航栏 — 毛玻璃 -->
+  <view class="nav-bar frosted-glass" style="padding-top: {{statusBarHeight}}px;">
     <view class="nav-bar-content">
-      <!-- 城市定位 -->
-      <view class="nav-city" bindtap="onCityTap">
-        <view class="css-icon icon-pin"></view>
-        <text class="nav-city-name">{{currentCity}}</text>
-        <view class="nav-city-arrow"></view>
+      <view class="nav-left">
+        <view class="nav-city" bindtap="onCityTap">
+          <view class="css-icon icon-pin"></view>
+          <text class="nav-city-name">{{currentCity}}</text>
+          <view class="nav-city-arrow"></view>
+        </view>
       </view>
-      <!-- 搜索栏 -->
       <view class="nav-search" bindtap="onSearchFocus">
         <view class="css-icon icon-search"></view>
-        <text class="search-placeholder">搜索目的地 / 线路 / 关键词</text>
+        <text class="search-placeholder">搜索目的地 / 线路</text>
       </view>
     </view>
   </view>
@@ -21,143 +21,185 @@
   <!-- 占位高度 -->
   <view style="height: {{statusBarHeight + 56}}px;"></view>
 
-  <!-- 轮播 Banner -->
-  <view class="banner-section">
+  <!-- Hero 轮播 — 全宽大图 -->
+  <view class="hero-section">
     <swiper
-      class="banner-swiper"
+      class="hero-swiper"
       autoplay="{{true}}"
-      interval="{{4000}}"
-      duration="{{600}}"
+      interval="{{4500}}"
+      duration="{{500}}"
       circular="{{true}}"
       indicator-dots="{{false}}"
       bindchange="onBannerChange"
+      easing-function="easeInOutCubic"
     >
       <swiper-item wx:for="{{bannerList}}" wx:key="id">
         <view
-          class="banner-item"
+          class="hero-item"
           style="background: linear-gradient(135deg, {{item.color1}}, {{item.color2}});"
           bindtap="onBannerTap"
           data-id="{{item.id}}"
         >
-          <!-- 真实图片 + 渐变叠加 -->
-          <image wx:if="{{item.image}}" src="{{item.image}}" mode="aspectFill" class="banner-bg-img" lazy-load="{{true}}" />
-          <view class="banner-overlay"></view>
-          <view class="banner-text">
-            <text class="banner-title">{{item.title}}</text>
-            <text class="banner-subtitle">{{item.subtitle}}</text>
-          </view>
-          <view class="banner-decoration">
-            <view class="banner-circle c1"></view>
-            <view class="banner-circle c2"></view>
-            <view class="banner-circle c3"></view>
+          <image wx:if="{{item.image}}" src="{{item.image}}" mode="aspectFill" class="hero-bg-img" lazy-load="{{true}}" />
+          <view class="hero-gradient"></view>
+          <view class="hero-text">
+            <text class="hero-title">{{item.title}}</text>
+            <text class="hero-subtitle">{{item.subtitle}}</text>
           </view>
         </view>
       </swiper-item>
     </swiper>
-    <!-- 自定义指示器 -->
-    <view class="banner-dots">
+    <!-- 指示器 -->
+    <view class="hero-dots">
       <view
         wx:for="{{bannerList}}"
         wx:key="id"
-        class="dot {{currentBanner === index ? 'dot-active' : ''}}"
+        class="hero-dot {{currentBanner === index ? 'hero-dot-active' : ''}}"
       ></view>
     </view>
   </view>
 
-  <!-- 分类导航 -->
-  <view class="category-section">
-    <view class="category-grid">
-      <view
-        class="category-item"
-        wx:for="{{categories}}"
-        wx:key="id"
-        bindtap="onCategoryTap"
-        data-id="{{item.id}}"
-        data-name="{{item.name}}"
-      >
-        <view class="category-icon-wrap icon-bg-{{item.iconType}}">
-          <view class="css-icon icon-{{item.iconType}}"></view>
+  <!-- 分类 — Bento Grid -->
+  <view class="section-wrap">
+    <view class="section-header-simple">
+      <text class="section-title-apple">探索</text>
+    </view>
+    <view class="bento-category">
+      <!-- 第1行: 大 + 小 -->
+      <view class="bento-row bento-row-asym">
+        <view
+          class="bento-cat-card bento-cat-lg"
+          style="background: {{categories[0].bgLight}};"
+          bindtap="onCategoryTap"
+          data-id="{{categories[0].id}}"
+          data-name="{{categories[0].name}}"
+          wx:if="{{categories[0]}}"
+        >
+          <view class="bento-cat-icon" style="background: {{categories[0].bgColor}};">
+            <view class="css-icon icon-{{categories[0].iconType}}"></view>
+          </view>
+          <text class="bento-cat-name">{{categories[0].name}}</text>
+          <text class="bento-cat-desc">全国精选火车线路</text>
         </view>
-        <text class="category-name">{{item.name}}</text>
+        <view
+          class="bento-cat-card bento-cat-sm"
+          style="background: {{categories[1].bgLight}};"
+          bindtap="onCategoryTap"
+          data-id="{{categories[1].id}}"
+          data-name="{{categories[1].name}}"
+          wx:if="{{categories[1]}}"
+        >
+          <view class="bento-cat-icon" style="background: {{categories[1].bgColor}};">
+            <view class="css-icon icon-{{categories[1].iconType}}"></view>
+          </view>
+          <text class="bento-cat-name">{{categories[1].name}}</text>
+        </view>
+      </view>
+      <!-- 第2行: 等宽 x 3 -->
+      <view class="bento-row bento-row-3col">
+        <view
+          class="bento-cat-card bento-cat-sq"
+          style="background: {{categories[2].bgLight}};"
+          bindtap="onCategoryTap"
+          data-id="{{categories[2].id}}"
+          data-name="{{categories[2].name}}"
+          wx:if="{{categories[2]}}"
+        >
+          <view class="bento-cat-icon" style="background: {{categories[2].bgColor}};">
+            <view class="css-icon icon-{{categories[2].iconType}}"></view>
+          </view>
+          <text class="bento-cat-name">{{categories[2].name}}</text>
+        </view>
+        <view
+          class="bento-cat-card bento-cat-sq"
+          style="background: {{categories[3].bgLight}};"
+          bindtap="onCategoryTap"
+          data-id="{{categories[3].id}}"
+          data-name="{{categories[3].name}}"
+          wx:if="{{categories[3]}}"
+        >
+          <view class="bento-cat-icon" style="background: {{categories[3].bgColor}};">
+            <view class="css-icon icon-{{categories[3].iconType}}"></view>
+          </view>
+          <text class="bento-cat-name">{{categories[3].name}}</text>
+        </view>
+        <view
+          class="bento-cat-card bento-cat-sq"
+          style="background: {{categories[4].bgLight}};"
+          bindtap="onCategoryTap"
+          data-id="{{categories[4].id}}"
+          data-name="{{categories[4].name}}"
+          wx:if="{{categories[4]}}"
+        >
+          <view class="bento-cat-icon" style="background: {{categories[4].bgColor}};">
+            <view class="css-icon icon-{{categories[4].iconType}}"></view>
+          </view>
+          <text class="bento-cat-name">{{categories[4].name}}</text>
+        </view>
       </view>
     </view>
   </view>
 
-  <!-- 骨架屏 — 数据加载中 -->
+  <!-- 骨架屏 -->
   <view class="skeleton-container" wx:if="{{!hotTours.length && !specialTours.length}}">
-    <view class="skeleton-section">
-      <view class="skeleton skeleton-text" style="width:40%; height:36rpx; margin: 32rpx 48rpx 24rpx;"></view>
-      <scroll-view scroll-x style="white-space:nowrap; padding-left:48rpx;">
-        <view style="display:inline-flex; gap:20rpx;">
-          <view wx:for="{{[1,2,3]}}" wx:key="*this" style="width:340rpx; display:inline-block; border-radius:var(--radius-xl); overflow:hidden; background:var(--color-card); border:1rpx solid var(--color-border);">
-            <view class="skeleton skeleton-img"></view>
-            <view style="padding:20rpx;">
-              <view class="skeleton skeleton-text" style="width:80%;"></view>
-              <view class="skeleton skeleton-text-sm"></view>
-              <view class="skeleton skeleton-text" style="width:50%; height:36rpx; margin-top:12rpx;"></view>
-            </view>
+    <view class="skeleton-section" style="padding: 0 var(--spacing-lg);">
+      <view class="skeleton skeleton-text" style="width:35%; height:36rpx; margin-bottom:24rpx;"></view>
+      <scroll-view scroll-x style="white-space:nowrap;">
+        <view style="display:inline-flex; gap:16rpx;">
+          <view wx:for="{{[1,2]}}" wx:key="*this" style="width:560rpx; display:inline-block; border-radius:var(--radius-bento); overflow:hidden;">
+            <view class="skeleton" style="height:360rpx;"></view>
           </view>
         </view>
       </scroll-view>
     </view>
-    <view class="skeleton-section" style="padding:0 48rpx; margin-top:24rpx;">
-      <view class="skeleton skeleton-text" style="width:35%; height:36rpx; margin-bottom:24rpx;"></view>
-      <view wx:for="{{[1,2]}}" wx:key="*this" style="display:flex; border-radius:var(--radius-xl); overflow:hidden; background:var(--color-card); border:1rpx solid var(--color-border); margin-bottom:24rpx;">
-        <view class="skeleton" style="width:260rpx; height:220rpx;"></view>
-        <view style="flex:1; padding:20rpx;">
-          <view class="skeleton skeleton-text" style="width:85%;"></view>
-          <view class="skeleton skeleton-text-sm"></view>
-          <view class="skeleton skeleton-text" style="width:45%; height:34rpx; margin-top:20rpx;"></view>
-        </view>
+    <view class="skeleton-section" style="padding:32rpx var(--spacing-lg) 0;">
+      <view class="skeleton skeleton-text" style="width:30%; height:36rpx; margin-bottom:24rpx;"></view>
+      <view wx:for="{{[1,2]}}" wx:key="*this" style="border-radius:var(--radius-bento); overflow:hidden; margin-bottom:20rpx;">
+        <view class="skeleton" style="height:320rpx;"></view>
       </view>
     </view>
   </view>
 
-  <!-- 热门推荐 -->
-  <view class="section" wx:if="{{hotTours.length}}">
-    <view class="section-header">
-      <view class="section-title-wrap">
-        <text class="section-title">热门推荐</text>
-        <view class="section-title-badge">HOT</view>
-      </view>
-      <view class="section-more" bindtap="onViewMoreHot">
+  <!-- 热门推荐 — 沉浸式横滑大卡 -->
+  <view class="section-wrap" wx:if="{{hotTours.length}}">
+    <view class="section-header-simple">
+      <text class="section-title-apple">热门推荐</text>
+      <view class="section-more-link" bindtap="onViewMoreHot">
         <text>查看更多</text>
-        <view class="more-arrow-icon"></view>
+        <view class="more-arrow"></view>
       </view>
     </view>
-
     <scroll-view class="hot-scroll" scroll-x="{{true}}" enhanced="{{true}}" show-scrollbar="{{false}}">
       <view class="hot-list">
         <view
-          class="hot-card"
+          class="hot-card-immersive"
           wx:for="{{hotTours}}"
           wx:key="id"
           bindtap="onTourTap"
           data-id="{{item.id}}"
         >
-          <!-- 封面 -->
-          <view class="hot-cover" style="{{item.hasCoverImage ? '' : 'background: ' + item.coverImage + ';'}}">
-            <image wx:if="{{item.hasCoverImage}}" src="{{item.coverImage}}" mode="aspectFill" class="hot-cover-img" lazy-load="{{true}}" />
-            <view class="hot-cover-overlay">
-              <text class="hot-duration">{{item.duration}}天{{item.duration - 1}}晚</text>
-            </view>
-            <view class="hot-rating">
+          <view class="hot-img-wrap" style="{{item.hasCoverImage ? '' : 'background: ' + item.coverImage + ';'}}">
+            <image wx:if="{{item.hasCoverImage}}" src="{{item.coverImage}}" mode="aspectFill" class="hot-img" lazy-load="{{true}}" />
+            <!-- 评分 -->
+            <view class="hot-badge-rating" wx:if="{{item.rating}}">
               <view class="css-icon icon-star"></view>
               <text>{{item.rating}}</text>
             </view>
-          </view>
-          <view class="hot-info">
-            <text class="hot-title text-ellipsis-2">{{item.title}}</text>
-            <view class="hot-meta">
-              <text class="hot-departure">{{item.departure}}出发</text>
+            <!-- 天数标签 -->
+            <view class="hot-badge-days">
+              <text>{{item.duration}}天{{item.duration - 1}}晚</text>
             </view>
+          </view>
+          <!-- 底部渐变信息层 -->
+          <view class="hot-overlay">
+            <text class="hot-title">{{item.title}}</text>
             <view class="hot-bottom">
               <view class="hot-price">
-                <text class="price-symbol">¥</text>
-                <text class="price-value">{{item.price}}</text>
+                <text class="price-sym">¥</text>
+                <text class="price-num">{{item.price}}</text>
                 <text class="price-unit">起</text>
               </view>
-              <text class="hot-sales">{{item.salesCount}}人出游</text>
+              <text class="hot-departure">{{item.departure}}出发</text>
             </view>
           </view>
         </view>
@@ -165,50 +207,41 @@
     </scroll-view>
   </view>
 
-  <!-- 特价专区 -->
-  <view class="section" wx:if="{{specialTours.length}}">
-    <view class="section-header">
-      <view class="section-title-wrap">
-        <text class="section-title">特价专区</text>
-        <view class="section-title-badge badge-accent">SALE</view>
-      </view>
-      <view class="section-more" bindtap="onViewMoreSpecial">
+  <!-- 特惠推荐 — 全宽沉浸卡片 -->
+  <view class="section-wrap" wx:if="{{specialTours.length}}">
+    <view class="section-header-simple">
+      <text class="section-title-apple">特惠专区</text>
+      <view class="section-more-link" bindtap="onViewMoreSpecial">
         <text>查看更多</text>
-        <view class="more-arrow-icon"></view>
+        <view class="more-arrow"></view>
       </view>
     </view>
-
     <view class="special-list">
       <view
-        class="special-card"
+        class="special-card-immersive"
         wx:for="{{specialTours}}"
         wx:key="id"
         bindtap="onTourTap"
         data-id="{{item.id}}"
       >
-        <!-- 左侧封面 -->
-        <view class="special-cover" style="{{item.hasCoverImage ? '' : 'background: ' + item.coverImage + ';'}}">
-          <image wx:if="{{item.hasCoverImage}}" src="{{item.coverImage}}" mode="aspectFill" class="special-cover-img" lazy-load="{{true}}" />
-          <view class="special-badge" wx:if="{{index < 2}}">
-            <text>限时抢</text>
-          </view>
+        <view class="special-img-wrap" style="{{item.hasCoverImage ? '' : 'background: ' + item.coverImage + ';'}}">
+          <image wx:if="{{item.hasCoverImage}}" src="{{item.coverImage}}" mode="aspectFill" class="special-img" lazy-load="{{true}}" />
+          <view class="special-sale-badge" wx:if="{{index < 2}}">限时抢</view>
         </view>
-        <!-- 右侧信息 -->
-        <view class="special-info">
-          <text class="special-title text-ellipsis">{{item.title}}</text>
-          <text class="special-subtitle text-ellipsis">{{item.subtitle}}</text>
-          <view class="special-tags">
-            <text class="tag tag-primary" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+        <view class="special-overlay">
+          <view class="special-info-top">
+            <text class="special-title">{{item.title}}</text>
+            <view class="special-tags" wx:if="{{item.tags.length}}">
+              <text class="special-tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+            </view>
           </view>
-          <view class="special-bottom">
+          <view class="special-info-bottom">
             <view class="special-price">
-              <text class="price-symbol">¥</text>
-              <text class="price-value">{{item.price}}</text>
-              <text class="price-original">¥{{item.originalPrice}}</text>
+              <text class="price-sym">¥</text>
+              <text class="price-num">{{item.price}}</text>
+              <text class="price-orig" wx:if="{{item.originalPrice}}">¥{{item.originalPrice}}</text>
             </view>
-            <view class="special-sales">
-              <text>{{item.salesCount}}人已购</text>
-            </view>
+            <text class="special-sales">{{item.salesCount}}人已购</text>
           </view>
         </view>
       </view>

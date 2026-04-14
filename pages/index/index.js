@@ -42,11 +42,11 @@ Page({
           // cover_color "c1,c2" → color1 / color2
           if (b.cover_color) {
             var colors = b.cover_color.split(',')
-            item.color1 = colors[0] || '#0EA5E9'
-            item.color2 = colors[1] || '#38BDF8'
+            item.color1 = colors[0] || '#1D1D1F'
+            item.color2 = colors[1] || '#3A3A3C'
           } else {
-            item.color1 = '#0EA5E9'
-            item.color2 = '#38BDF8'
+            item.color1 = '#1D1D1F'
+            item.color2 = '#3A3A3C'
           }
           if (b.price) item.price = b.price
           if (b.original_price) item.originalPrice = b.original_price

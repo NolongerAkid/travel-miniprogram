@@ -1,62 +1,82 @@
 <view class="page">
-  <!-- 顶部轮播 -->
-  <swiper class="banner-swiper" indicator-dots="{{true}}" autoplay="{{true}}" interval="{{4000}}" circular="{{true}}" indicator-color="rgba(255,255,255,0.4)" indicator-active-color="#fff">
-    <swiper-item wx:for="{{detail.banners}}" wx:key="*this">
-      <image wx:if="{{detail.hasBannerImages}}" src="{{item}}" mode="aspectFill" class="banner-item banner-img" lazy-load="{{true}}" />
-      <view wx:else class="banner-item" style="background: {{item}};"></view>
-    </swiper-item>
-  </swiper>
-  <view class="banner-count">{{detail.banners.length}}张</view>
-
-  <!-- 价格区域 -->
-  <view class="price-section">
-    <view class="price-row">
-      <text class="price-symbol">¥</text>
-      <text class="price-now">{{detail.price}}</text>
-      <text class="price-original">¥{{detail.originalPrice}}</text>
-      <view class="price-discount">省{{detail.originalPrice - detail.price}}元</view>
+  <!-- Hero 大图 -->
+  <view class="hero-wrap">
+    <swiper class="hero-swiper" indicator-dots="{{false}}" autoplay="{{true}}" interval="{{4000}}" circular="{{true}}">
+      <swiper-item wx:for="{{detail.banners}}" wx:key="*this">
+        <image wx:if="{{detail.hasBannerImages}}" src="{{item}}" mode="aspectFill" class="hero-img" lazy-load="{{true}}" />
+        <view wx:else class="hero-img" style="background: {{item}};"></view>
+      </swiper-item>
+    </swiper>
+    <!-- 毛玻璃返回 -->
+    <view class="hero-back" bindtap="onBack">
+      <view class="back-arrow-css"></view>
     </view>
-    <view class="sales-row">
-      <text class="sales-text">已售 {{detail.sales}} 件</text>
-      <text class="rating-text">{{detail.rating}}分好评</text>
-    </view>
+    <!-- 图片数 -->
+    <view class="hero-count">{{detail.banners.length}}张</view>
   </view>
 
-  <!-- 标题区域 -->
-  <view class="title-section">
-    <view class="title-tags">
-      <text class="title-tag" wx:for="{{detail.tags}}" wx:key="*this">{{item}}</text>
+  <!-- 浮动内容卡片 -->
+  <view class="content-card">
+    <!-- 标题 + 价格 -->
+    <view class="info-header">
+      <view class="info-left">
+        <text class="info-title">{{detail.title}}</text>
+        <view class="info-tags">
+          <text class="info-tag" wx:for="{{detail.tags}}" wx:key="*this">{{item}}</text>
+        </view>
+      </view>
+      <view class="info-price">
+        <view class="price-main">
+          <text class="price-sym">¥</text>
+          <text class="price-num">{{detail.price}}</text>
+        </view>
+        <text class="price-orig" wx:if="{{detail.originalPrice}}">¥{{detail.originalPrice}}</text>
+      </view>
     </view>
-    <view class="title-text">{{detail.title}}</view>
-    <view class="title-sub">{{detail.departure}}出发 | {{detail.days}}天{{detail.nights}}晚</view>
-  </view>
 
-  <!-- 行程亮点 -->
-  <view class="highlight-section">
-    <view class="section-title">行程亮点</view>
-    <view class="highlight-list">
-      <view class="highlight-item" wx:for="{{detail.highlights}}" wx:key="index">
-        <view class="highlight-icon" style="background: {{item.color}};">
-          <view class="hl-css-icon hl-icon-{{index}}"></view>
-        </view>
-        <view class="highlight-info">
-          <text class="highlight-name">{{item.title}}</text>
-          <text class="highlight-desc">{{item.desc}}</text>
-        </view>
+    <!-- 快捷信息 -->
+    <view class="info-meta">
+      <view class="meta-pill">
+        <text>{{detail.departure}}出发</text>
+      </view>
+      <view class="meta-pill">
+        <text>{{detail.days}}天{{detail.nights}}晚</text>
+      </view>
+      <view class="meta-pill" wx:if="{{detail.rating}}">
+        <text>{{detail.rating}}分好评</text>
+      </view>
+      <view class="meta-pill" wx:if="{{detail.sales}}">
+        <text>已售{{detail.sales}}件</text>
       </view>
     </view>
   </view>
 
-  <!-- Tab 切换 -->
-  <view class="tab-section">
-    <view class="tab-bar">
-      <view class="tab-item {{currentTab === 0 ? 'active' : ''}}" bindtap="switchTab" data-index="0">行程安排</view>
-      <view class="tab-item {{currentTab === 1 ? 'active' : ''}}" bindtap="switchTab" data-index="1">费用说明</view>
-      <view class="tab-item {{currentTab === 2 ? 'active' : ''}}" bindtap="switchTab" data-index="2">预订须知</view>
+  <!-- 行程亮点 — 横向滑动 -->
+  <view class="section-wrap" wx:if="{{detail.highlights.length}}">
+    <text class="section-label">行程亮点</text>
+    <scroll-view class="hl-scroll" scroll-x="{{true}}" enhanced="{{true}}" show-scrollbar="{{false}}">
+      <view class="hl-list">
+        <view class="hl-card" wx:for="{{detail.highlights}}" wx:key="index">
+          <view class="hl-icon" style="background: {{item.color}};">
+            <view class="hl-css-icon hl-icon-{{index}}"></view>
+          </view>
+          <text class="hl-name">{{item.title}}</text>
+          <text class="hl-desc">{{item.desc}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- Tab 区域 — 分段控件 -->
+  <view class="detail-tab-section">
+    <view class="segment-bar">
+      <view class="segment-item {{currentTab === 0 ? 'active' : ''}}" bindtap="switchTab" data-index="0">行程安排</view>
+      <view class="segment-item {{currentTab === 1 ? 'active' : ''}}" bindtap="switchTab" data-index="1">费用说明</view>
+      <view class="segment-item {{currentTab === 2 ? 'active' : ''}}" bindtap="switchTab" data-index="2">预订须知</view>
     </view>
 
     <!-- 行程安排 -->
-    <view class="tab-content" wx:if="{{currentTab === 0}}">
+    <view class="tab-body" wx:if="{{currentTab === 0}}">
       <view class="itinerary-day" wx:for="{{detail.itinerary}}" wx:key="day">
         <view class="day-timeline">
           <view class="day-dot"></view>
@@ -67,7 +87,7 @@
             <text class="day-badge">Day {{item.day}}</text>
             <text class="day-title">{{item.title}}</text>
           </view>
-          <view class="day-desc">{{item.description}}</view>
+          <text class="day-desc">{{item.description}}</text>
           <view class="day-spots">
             <view class="day-spot" wx:for="{{item.spots}}" wx:for-item="spot" wx:key="*this">
               <view class="spot-dot-css"></view>
@@ -76,12 +96,12 @@
           </view>
           <view class="day-meals" wx:if="{{item.meals}}">
             <view class="meals-icon-css"></view>
-            <text class="meals-label">餐食：</text>
+            <text class="detail-label">餐食：</text>
             <text>{{item.meals}}</text>
           </view>
           <view class="day-hotel" wx:if="{{item.hotel}}">
             <view class="hotel-icon-css"></view>
-            <text class="hotel-label">住宿：</text>
+            <text class="detail-label">住宿：</text>
             <text>{{item.hotel}}</text>
           </view>
         </view>
@@ -89,7 +109,7 @@
     </view>
 
     <!-- 费用说明 -->
-    <view class="tab-content" wx:if="{{currentTab === 1}}">
+    <view class="tab-body" wx:if="{{currentTab === 1}}">
       <view class="fee-block">
         <view class="fee-title">
           <view class="fee-icon-css fee-check-css"></view>
@@ -113,16 +133,16 @@
     </view>
 
     <!-- 预订须知 -->
-    <view class="tab-content" wx:if="{{currentTab === 2}}">
+    <view class="tab-body" wx:if="{{currentTab === 2}}">
       <view class="notice-block">
-        <view class="notice-title">取消政策</view>
+        <text class="notice-title">取消政策</text>
         <view class="notice-item" wx:for="{{detail.cancelPolicy}}" wx:key="*this">
           <view class="notice-arrow-css"></view>
           <text>{{item}}</text>
         </view>
       </view>
       <view class="notice-block">
-        <view class="notice-title">注意事项</view>
+        <text class="notice-title">注意事项</text>
         <view class="notice-item" wx:for="{{detail.notes}}" wx:key="*this">
           <view class="notice-arrow-css"></view>
           <text>{{item}}</text>
@@ -134,7 +154,7 @@
   <!-- 底部占位 -->
   <view class="bottom-placeholder"></view>
 
-  <!-- 底部固定栏 -->
+  <!-- 底部栏 — 毛玻璃 -->
   <view class="bottom-bar">
     <view class="bottom-fav {{isFav ? 'fav-active' : ''}}" bindtap="toggleFav">
       <view class="fav-heart-css {{isFav ? 'heart-filled' : ''}}"></view>

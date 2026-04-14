@@ -1,6 +1,6 @@
 <view class="page">
-  <!-- 搜索栏 -->
-  <view class="search-bar">
+  <!-- 搜索栏 — 白底 sticky -->
+  <view class="search-bar frosted-glass">
     <view class="search-input-wrap">
       <view class="search-icon-css"></view>
       <input class="search-input" placeholder="搜索目的地、线路名称" placeholder-class="placeholder" value="{{keyword}}" bindinput="onSearchInput" bindconfirm="onSearch" confirm-type="search" />
@@ -10,37 +10,44 @@
     </view>
   </view>
 
-  <!-- 筛选条件 -->
-  <view class="filter-bar">
-    <view class="filter-item {{activeFilter === 'destination' ? 'active' : ''}}" bindtap="toggleFilter" data-type="destination">
-      <text>{{selectedDestination || '目的地'}}</text>
-      <view class="filter-arrow-css {{activeFilter === 'destination' ? 'arrow-up' : ''}}"></view>
+  <!-- 横向药片筛选 -->
+  <scroll-view class="pill-filter-bar" scroll-x="{{true}}" enhanced="{{true}}" show-scrollbar="{{false}}">
+    <view class="pill-list">
+      <view class="pill-item {{activeFilter === 'destination' ? 'pill-active' : ''}}" bindtap="toggleFilter" data-type="destination">
+        <text>{{selectedDestination || '目的地'}}</text>
+        <view class="pill-arrow {{activeFilter === 'destination' ? 'pill-arrow-up' : ''}}"></view>
+      </view>
+      <view class="pill-item {{activeFilter === 'days' ? 'pill-active' : ''}}" bindtap="toggleFilter" data-type="days">
+        <text>{{selectedDays || '天数'}}</text>
+        <view class="pill-arrow {{activeFilter === 'days' ? 'pill-arrow-up' : ''}}"></view>
+      </view>
+      <view class="pill-item {{activeFilter === 'price' ? 'pill-active' : ''}}" bindtap="toggleFilter" data-type="price">
+        <text>{{selectedPrice || '价格'}}</text>
+        <view class="pill-arrow {{activeFilter === 'price' ? 'pill-arrow-up' : ''}}"></view>
+      </view>
+      <!-- 排序药片 -->
+      <view class="pill-divider"></view>
+      <view class="pill-item {{sortType === 'price' ? 'pill-active' : ''}}" bindtap="onSort" data-type="price">
+        <text>价格</text>
+        <view class="sort-arrow-css {{sortType === 'price' ? (sortAsc ? 'arrow-asc' : 'arrow-desc') : ''}}" wx:if="{{sortType === 'price'}}"></view>
+      </view>
+      <view class="pill-item {{sortType === 'sales' ? 'pill-active' : ''}}" bindtap="onSort" data-type="sales">销量</view>
+      <view class="pill-item {{sortType === 'rating' ? 'pill-active' : ''}}" bindtap="onSort" data-type="rating">好评</view>
     </view>
-    <view class="filter-item {{activeFilter === 'days' ? 'active' : ''}}" bindtap="toggleFilter" data-type="days">
-      <text>{{selectedDays || '出行天数'}}</text>
-      <view class="filter-arrow-css {{activeFilter === 'days' ? 'arrow-up' : ''}}"></view>
-    </view>
-    <view class="filter-item {{activeFilter === 'price' ? 'active' : ''}}" bindtap="toggleFilter" data-type="price">
-      <text>{{selectedPrice || '价格区间'}}</text>
-      <view class="filter-arrow-css {{activeFilter === 'price' ? 'arrow-up' : ''}}"></view>
-    </view>
-  </view>
+  </scroll-view>
 
   <!-- 筛选下拉面板 -->
   <view class="filter-panel" wx:if="{{showFilterPanel}}">
     <view class="filter-mask" bindtap="closeFilter"></view>
     <view class="filter-content">
-      <!-- 目的地 -->
       <block wx:if="{{activeFilter === 'destination'}}">
         <view class="filter-option {{selectedDestination === '' ? 'selected' : ''}}" bindtap="selectFilter" data-type="destination" data-value="">全部</view>
         <view class="filter-option {{selectedDestination === item ? 'selected' : ''}}" wx:for="{{destinations}}" wx:key="*this" bindtap="selectFilter" data-type="destination" data-value="{{item}}">{{item}}</view>
       </block>
-      <!-- 出行天数 -->
       <block wx:if="{{activeFilter === 'days'}}">
         <view class="filter-option {{selectedDaysValue === '' ? 'selected' : ''}}" bindtap="selectFilter" data-type="days" data-value="" data-label="">全部</view>
         <view class="filter-option {{selectedDaysValue === item.value ? 'selected' : ''}}" wx:for="{{daysOptions}}" wx:key="value" bindtap="selectFilter" data-type="days" data-value="{{item.value}}" data-label="{{item.label}}">{{item.label}}</view>
       </block>
-      <!-- 价格区间 -->
       <block wx:if="{{activeFilter === 'price'}}">
         <view class="filter-option {{selectedPriceValue === '' ? 'selected' : ''}}" bindtap="selectFilter" data-type="price" data-value="" data-label="">全部</view>
         <view class="filter-option {{selectedPriceValue === item.value ? 'selected' : ''}}" wx:for="{{priceOptions}}" wx:key="value" bindtap="selectFilter" data-type="price" data-value="{{item.value}}" data-label="{{item.label}}">{{item.label}}</view>
@@ -48,44 +55,28 @@
     </view>
   </view>
 
-  <!-- 排序栏 -->
-  <view class="sort-bar">
-    <view class="sort-item {{sortType === 'default' ? 'active' : ''}}" bindtap="onSort" data-type="default">综合</view>
-    <view class="sort-item {{sortType === 'price' ? 'active' : ''}}" bindtap="onSort" data-type="price">
-      <text>价格</text>
-      <view class="sort-arrow-css {{sortType === 'price' ? (sortAsc ? 'arrow-asc' : 'arrow-desc') : ''}}" wx:if="{{sortType === 'price'}}"></view>
-    </view>
-    <view class="sort-item {{sortType === 'sales' ? 'active' : ''}}" bindtap="onSort" data-type="sales">销量</view>
-    <view class="sort-item {{sortType === 'rating' ? 'active' : ''}}" bindtap="onSort" data-type="rating">好评</view>
-  </view>
-
-  <!-- 线路列表 -->
-  <view class="route-list" wx:if="{{filteredList.length > 0}}">
+  <!-- 双列网格线路列表 -->
+  <view class="route-grid" wx:if="{{filteredList.length > 0}}">
     <view class="route-card" wx:for="{{filteredList}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
       <view class="card-image" style="{{item.hasCoverImage ? '' : 'background: ' + item.coverGradient + ';'}}">
-        <image wx:if="{{item.hasCoverImage}}" src="{{item.coverImage}}" mode="aspectFill" style="width:100%;height:100%;display:block;" lazy-load="{{true}}" />
+        <image wx:if="{{item.hasCoverImage}}" src="{{item.coverImage}}" mode="aspectFill" class="card-cover-img" lazy-load="{{true}}" />
         <view class="card-days-badge">{{item.days}}天{{item.nights}}晚</view>
-        <view class="card-tags-overlay">
-          <text class="card-tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
-        </view>
       </view>
       <view class="card-info">
-        <view class="card-title">{{item.title}}</view>
-        <view class="card-desc">{{item.description}}</view>
+        <text class="card-title">{{item.title}}</text>
         <view class="card-meta">
-          <text class="card-departure">{{item.departure}}出发</text>
-          <text class="card-sales">已售{{item.sales}}件</text>
+          <text class="card-departure">{{item.departure}}</text>
+          <view class="card-rating-wrap" wx:if="{{item.rating}}">
+            <view class="rating-star-css"></view>
+            <text class="rating-score">{{item.rating}}</text>
+          </view>
         </view>
         <view class="card-bottom">
           <view class="card-price-wrap">
             <text class="card-price-symbol">¥</text>
             <text class="card-price">{{item.price}}</text>
-            <text class="card-original-price">¥{{item.originalPrice}}</text>
           </view>
-          <view class="card-rating">
-            <view class="rating-star-css"></view>
-            <text class="rating-score">{{item.rating}}</text>
-          </view>
+          <text class="card-original-price" wx:if="{{item.originalPrice}}">¥{{item.originalPrice}}</text>
         </view>
       </view>
     </view>
@@ -96,12 +87,12 @@
     <view class="empty-icon-css">
       <view class="empty-globe"></view>
     </view>
-    <view class="empty-title">暂无符合条件的线路</view>
-    <view class="empty-desc">试试调整筛选条件吧</view>
+    <text class="empty-title">暂无符合条件的线路</text>
+    <text class="empty-desc">试试调整筛选条件吧</text>
     <view class="empty-btn" bindtap="onReset">重置筛选</view>
   </view>
 
-  <!-- 加载状态 -->
+  <!-- 加载 -->
   <view class="loading-bar" wx:if="{{loading}}">
     <view class="loading-spinner"></view>
     <text class="loading-text">加载中...</text>

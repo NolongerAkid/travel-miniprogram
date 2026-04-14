@@ -272,7 +272,7 @@ Page({
       title: '确认下单',
       content: '订单总额 ¥' + that.data.totalPrice + '，确认提交订单？',
       confirmText: '提交订单',
-      confirmColor: '#EA580C',
+      confirmColor: '#FF6B35',
       success: function(res) {
         if (res.confirm) {
           wx.showLoading({ title: '提交订单中...' });

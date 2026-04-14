@@ -44,19 +44,19 @@ App({
 
     // 轮播图数据
     bannerList: [
-      { id: 1, title: '春季特惠 低至5折', subtitle: '精选国内游线路', color1: '#0EA5E9', color2: '#38BDF8' },
-      { id: 2, title: '出境游 签证无忧', subtitle: '日韩泰东南亚热卖', color1: '#EA580C', color2: '#F97316' },
-      { id: 3, title: '亲子游专场', subtitle: '带娃出行省心之选', color1: '#0EA5E9', color2: '#7C3AED' },
-      { id: 4, title: '蜜月海岛 浪漫之旅', subtitle: '马尔代夫 巴厘岛 普吉岛', color1: '#EC4899', color2: '#F43F5E' }
+      { id: 1, title: '春季特惠 低至5折', subtitle: '精选国内游线路', color1: '#1D1D1F', color2: '#3A3A3C' },
+      { id: 2, title: '出境游 签证无忧', subtitle: '日韩泰东南亚热卖', color1: '#FF6B35', color2: '#FF8F5E' },
+      { id: 3, title: '亲子游专场', subtitle: '带娃出行省心之选', color1: '#007AFF', color2: '#5AC8FA' },
+      { id: 4, title: '蜜月海岛 浪漫之旅', subtitle: '马尔代夫 巴厘岛 普吉岛', color1: '#FF2D55', color2: '#FF6482' }
     ],
 
-    // 分类数据 — iconType 用于 CSS 图标绘制
+    // 分类数据 — iconType 用于 CSS 图标绘制, bgColor 用于 Bento 卡片
     categories: [
-      { id: 1, name: '火车游', iconType: 'train' },
-      { id: 2, name: '飞机游', iconType: 'plane' },
-      { id: 3, name: '短线游', iconType: 'location' },
-      { id: 4, name: '主题游', iconType: 'camera' },
-      { id: 5, name: '定制游', iconType: 'diamond' }
+      { id: 1, name: '火车游', iconType: 'train', bgColor: '#007AFF', bgLight: '#E3F0FF' },
+      { id: 2, name: '飞机游', iconType: 'plane', bgColor: '#FF6B35', bgLight: '#FFF0E8' },
+      { id: 3, name: '短线游', iconType: 'location', bgColor: '#34C759', bgLight: '#E8FAF0' },
+      { id: 4, name: '主题游', iconType: 'camera', bgColor: '#FF2D55', bgLight: '#FFE8ED' },
+      { id: 5, name: '定制游', iconType: 'diamond', bgColor: '#AF52DE', bgLight: '#F3E8FF' }
     ]
   }
 })

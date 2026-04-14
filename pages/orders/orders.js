@@ -118,7 +118,7 @@ Page({
       title: '确认支付',
       content: '确认完成支付？',
       confirmText: '确认支付',
-      confirmColor: '#0EA5E9',
+      confirmColor: '#007AFF',
       success: function (res) {
         if (res.confirm) {
           wx.showLoading({ title: '支付中...' });

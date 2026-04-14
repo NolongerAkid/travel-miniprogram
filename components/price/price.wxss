@@ -15,10 +15,11 @@
 }
 
 .current-int {
-  font-size: 44rpx;
+  font-size: 48rpx;
   color: var(--color-accent);
   font-weight: 800;
   margin-left: 2rpx;
+  letter-spacing: -0.5px;
 }
 
 .current-dec {

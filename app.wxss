@@ -1,34 +1,31 @@
-/* ========== Aurora UI 设计体系 — 全局 CSS 变量 ========== */
+/* ========== Apple Bento 设计体系 — 全局 CSS 变量 ========== */
 page {
   /* 语义化颜色 Token */
-  --color-primary: #0EA5E9;
-  --color-primary-light: #38BDF8;
-  --color-primary-dark: #0284C7;
-  --color-secondary: #38BDF8;
-  --color-accent: #EA580C;
-  --color-accent-light: #F97316;
-  --color-bg: #F0F9FF;
-  --color-bg-page: #F0F9FF;
-  --color-text: #0C4A6E;
+  --color-primary: #007AFF;
+  --color-primary-light: #5AC8FA;
+  --color-primary-dark: #0055D4;
+  --color-secondary: #5856D6;
+  --color-accent: #FF6B35;
+  --color-accent-light: #FF9500;
+  --color-bg: #F5F5F7;
+  --color-bg-page: #F5F5F7;
+  --color-text: #1D1D1F;
   --color-card: #FFFFFF;
-  --color-muted: #E8F2F8;
-  --color-muted-fg: #64748B;
-  --color-border: #BAE6FD;
-  --color-destructive: #DC2626;
-  --color-ring: #0EA5E9;
-  --color-success: #16A34A;
-  --color-warning: #D97706;
+  --color-muted: #F2F2F7;
+  --color-muted-fg: #86868B;
+  --color-border: #E5E5EA;
+  --color-destructive: #FF3B30;
+  --color-ring: #007AFF;
+  --color-success: #34C759;
+  --color-warning: #FF9500;
 
-  /* 旧 Token 兼容映射 */
-  --color-primary-light: #38BDF8;
-  --color-primary-dark: #0284C7;
-  --color-accent-light: #F97316;
-  --color-text-primary: #0C4A6E;
-  --color-text-secondary: #64748B;
-  --color-text-placeholder: #94A3B8;
+  /* 兼容映射 */
+  --color-text-primary: #1D1D1F;
+  --color-text-secondary: #86868B;
+  --color-text-placeholder: #AEAEB2;
   --color-text-white: #FFFFFF;
   --color-bg-card: #FFFFFF;
-  --color-bg-grey: #E8F2F8;
+  --color-bg-grey: #F2F2F7;
 
   /* 圆角系统 */
   --radius-xs: 4rpx;
@@ -37,13 +34,14 @@ page {
   --radius-lg: 24rpx;
   --radius-xl: 32rpx;
   --radius-2xl: 40rpx;
+  --radius-bento: 40rpx;
   --radius-round: 999rpx;
 
-  /* 阴影系统 — Aurora 柔和阴影 */
-  --shadow-sm: 0 2rpx 8rpx rgba(14, 165, 233, 0.06), 0 1rpx 2rpx rgba(14, 165, 233, 0.04);
-  --shadow-md: 0 4rpx 16rpx rgba(14, 165, 233, 0.08), 0 2rpx 4rpx rgba(14, 165, 233, 0.04);
-  --shadow-lg: 0 8rpx 32rpx rgba(14, 165, 233, 0.12), 0 4rpx 8rpx rgba(14, 165, 233, 0.06);
-  --shadow-xl: 0 16rpx 48rpx rgba(14, 165, 233, 0.16), 0 8rpx 16rpx rgba(14, 165, 233, 0.08);
+  /* 阴影系统 — 中性阴影 */
+  --shadow-sm: 0 2rpx 8rpx rgba(0, 0, 0, 0.04), 0 1rpx 2rpx rgba(0, 0, 0, 0.02);
+  --shadow-md: 0 4rpx 16rpx rgba(0, 0, 0, 0.06), 0 2rpx 4rpx rgba(0, 0, 0, 0.03);
+  --shadow-lg: 0 8rpx 32rpx rgba(0, 0, 0, 0.08), 0 4rpx 8rpx rgba(0, 0, 0, 0.04);
+  --shadow-xl: 0 16rpx 48rpx rgba(0, 0, 0, 0.12), 0 8rpx 16rpx rgba(0, 0, 0, 0.06);
 
   /* 间距系统 — 4px(8rpx) 增量 */
   --spacing-xs: 8rpx;    /* 4px */
@@ -153,9 +151,8 @@ button::after {
 /* ========== 通用卡片 ========== */
 .card {
   background: var(--color-card);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xl);
   box-shadow: var(--shadow-sm);
-  border: 1rpx solid var(--color-border);
   overflow: hidden;
 }
 
@@ -187,17 +184,17 @@ button::after {
 }
 
 .tag-primary {
-  background: rgba(14, 165, 233, 0.1);
+  background: rgba(0, 122, 255, 0.1);
   color: var(--color-primary);
 }
 
 .tag-accent {
-  background: rgba(234, 88, 12, 0.1);
+  background: rgba(255, 107, 53, 0.1);
   color: var(--color-accent);
 }
 
 .tag-success {
-  background: rgba(22, 163, 74, 0.1);
+  background: rgba(52, 199, 89, 0.1);
   color: var(--color-success);
 }
 
@@ -210,7 +207,7 @@ button::after {
 .skeleton {
   background: linear-gradient(90deg,
     var(--color-muted) 25%,
-    rgba(14, 165, 233, 0.06) 50%,
+    rgba(0, 0, 0, 0.03) 50%,
     var(--color-muted) 75%
   );
   background-size: 400% 100%;
@@ -245,7 +242,7 @@ button::after {
   -webkit-backdrop-filter: blur(12px);
   border: 1rpx solid rgba(255, 255, 255, 0.6);
   box-shadow:
-    0 4rpx 24rpx rgba(14, 165, 233, 0.08),
+    0 4rpx 24rpx rgba(0, 0, 0, 0.06),
     inset 0 1rpx 0 rgba(255, 255, 255, 0.8);
   border-radius: var(--radius-xl);
   overflow: hidden;
@@ -257,7 +254,7 @@ button::after {
   color: #fff;
   border-radius: var(--radius-round);
   font-weight: 600;
-  box-shadow: 0 4rpx 16rpx rgba(14, 165, 233, 0.25);
+  box-shadow: 0 4rpx 16rpx rgba(0, 122, 255, 0.25);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -271,9 +268,9 @@ button::after {
 }
 
 .btn-secondary {
-  background: rgba(14, 165, 233, 0.08);
+  background: rgba(0, 122, 255, 0.08);
   color: var(--color-primary);
-  border: 2rpx solid rgba(14, 165, 233, 0.3);
+  border: 2rpx solid rgba(0, 122, 255, 0.2);
   border-radius: var(--radius-round);
   font-weight: 500;
   display: flex;
@@ -284,7 +281,7 @@ button::after {
 }
 
 .btn-secondary:active {
-  background: rgba(14, 165, 233, 0.15);
+  background: rgba(0, 122, 255, 0.15);
   transform: scale(0.98);
 }
 
@@ -352,5 +349,5 @@ button::after {
   background: rgba(255, 255, 255, 0.88);
   backdrop-filter: saturate(180%) blur(20px);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
-  border-top: 1rpx solid rgba(186, 230, 253, 0.5);
+  border-top: 1rpx solid rgba(0, 0, 0, 0.06);
 }

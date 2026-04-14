@@ -12,15 +12,27 @@ Page({
       completed: 5,
       all: 8
     },
+    // 菜单分三组，匹配新 WXML 结构
+    menuGroup1: [
+      { id: 'favorite', title: '我的收藏', iconBg: 'rgba(255, 59, 48, 0.1)', iconClass: 'icon-heart', tap: 'comingSoon' },
+      { id: 'coupon', title: '优惠券', iconBg: 'rgba(255, 107, 53, 0.1)', iconClass: 'icon-coupon', badge: '3张可用', tap: 'comingSoon' },
+      { id: 'traveler', title: '出行人管理', iconBg: 'rgba(0, 122, 255, 0.1)', iconClass: 'icon-users', tap: 'comingSoon' },
+      { id: 'footprint', title: '旅行足迹', iconBg: 'rgba(52, 199, 89, 0.1)', iconClass: 'icon-footprint', tap: 'comingSoon' }
+    ],
+    menuGroup2: [
+      { id: 'service', title: '联系客服', iconBg: 'rgba(0, 122, 255, 0.1)', iconClass: 'icon-service', tap: 'openWxService' },
+      { id: 'feedback', title: '意见反馈', iconBg: 'rgba(255, 149, 0, 0.1)', iconClass: 'icon-feedback', openType: 'feedback' }
+    ],
+    menuGroup3: [
+      { id: 'about', title: '关于我们', iconBg: 'rgba(134, 134, 139, 0.1)', iconClass: 'icon-about', tap: 'comingSoon' },
+      { id: 'settings', title: '设置', iconBg: 'rgba(134, 134, 139, 0.1)', iconClass: 'icon-settings', subtitle: 'v1.0.0', tap: 'comingSoon' }
+    ],
+    // 保留 menuList 供 stats-row bindtap 引用
     menuList: [
-      { id: 'favorite', icon: '', title: '我的收藏', tap: 'comingSoon' },
-      { id: 'coupon', icon: '', title: '优惠券', badge: '3张可用', tap: 'comingSoon' },
-      { id: 'traveler', icon: '', title: '出行人管理', tap: 'comingSoon' },
-      { id: 'footprint', icon: '', title: '旅行足迹', tap: 'comingSoon' },
-      { id: 'service', icon: '', title: '联系客服', tap: 'openWxService' },
-      { id: 'feedback', icon: '', title: '意见反馈', openType: 'feedback' },
-      { id: 'about', icon: '', title: '关于我们', tap: 'comingSoon' },
-      { id: 'settings', icon: '', title: '设置', tap: 'comingSoon' }
+      { id: 'favorite', title: '我的收藏', tap: 'comingSoon' },
+      { id: 'coupon', title: '优惠券', tap: 'comingSoon' },
+      { id: 'traveler', title: '出行人管理', tap: 'comingSoon' },
+      { id: 'footprint', title: '旅行足迹', tap: 'comingSoon' }
     ],
     version: 'v1.0.0'
   },
@@ -46,12 +58,13 @@ Page({
   },
 
   onTapOrder(e) {
-    const type = e.currentTarget.dataset.type;
-    wx.switchTab({ url: '/pages/orders/orders' });
+    var type = e.currentTarget.dataset.type;
+    wx.navigateTo({ url: '/pages/orders/orders' });
   },
 
   onTapMenu(e) {
-    const item = e.currentTarget.dataset.item;
+    var item = e.currentTarget.dataset.item;
+    if (!item) return;
     if (item.tap === 'comingSoon') {
       wx.showToast({ title: '功能开发中', icon: 'none' });
       return;

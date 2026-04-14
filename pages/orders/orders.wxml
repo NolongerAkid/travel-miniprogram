@@ -1,20 +1,16 @@
-<!--pages/orders/orders.wxml-->
 <view class="page-orders">
 
-  <!-- 顶部 Tab -->
-  <view class="tab-bar">
-    <scroll-view class="tab-scroll" scroll-x enable-flex>
+  <!-- iOS 分段控件 -->
+  <view class="segment-wrap">
+    <view class="segment-bar">
       <view
-        class="tab-item {{activeTab === item.key ? 'active' : ''}}"
+        class="segment-item {{activeTab === item.key ? 'active' : ''}}"
         wx:for="{{tabs}}"
         wx:key="key"
         data-key="{{item.key}}"
         bindtap="onTabChange"
-      >
-        <text class="tab-text">{{item.label}}</text>
-        <view class="tab-indicator" wx:if="{{activeTab === item.key}}"></view>
-      </view>
-    </scroll-view>
+      >{{item.label}}</view>
+    </view>
   </view>
 
   <!-- 订单列表 -->
@@ -28,7 +24,7 @@
 
       <!-- 订单内容 -->
       <view class="order-body">
-        <view class="order-cover" style="background: {{item.coverGradient || 'linear-gradient(135deg, #0EA5E9, #38BDF8)'}};">
+        <view class="order-cover" style="background: {{item.coverGradient || 'linear-gradient(135deg, #1D1D1F, #3A3A3C)'}};">
           <image wx:if="{{item.coverImage}}" src="{{item.coverImage}}" mode="aspectFill" class="order-cover-img" />
         </view>
         <view class="order-info">
@@ -50,22 +46,18 @@
 
       <!-- 订单操作按钮 -->
       <view class="order-actions">
-        <!-- 待付款 -->
         <block wx:if="{{item.status === 'pending_pay'}}">
           <view class="action-btn btn-outline" data-id="{{item.id}}" bindtap="onCancelOrder">取消订单</view>
-          <view class="action-btn btn-primary" data-id="{{item.id}}" bindtap="onPayOrder">去支付</view>
+          <view class="action-btn btn-accent" data-id="{{item.id}}" bindtap="onPayOrder">去支付</view>
         </block>
-        <!-- 待出行 -->
         <block wx:elif="{{item.status === 'pending_travel'}}">
           <view class="action-btn btn-outline" data-id="{{item.id}}" bindtap="onViewDetail">查看详情</view>
           <view class="action-btn btn-primary" bindtap="onContactService">联系客服</view>
         </block>
-        <!-- 已完成 -->
         <block wx:elif="{{item.status === 'completed'}}">
           <view class="action-btn btn-outline" data-id="{{item.id}}" bindtap="onReview">去评价</view>
           <view class="action-btn btn-primary" data-id="{{item.id}}" data-tour-id="{{item.tour_id}}" bindtap="onRebook">再次预订</view>
         </block>
-        <!-- 已取消 -->
         <block wx:elif="{{item.status === 'cancelled'}}">
           <view class="action-btn btn-primary" data-id="{{item.id}}" data-tour-id="{{item.tour_id}}" bindtap="onRebook">重新预订</view>
         </block>
