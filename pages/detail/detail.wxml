@@ -13,27 +13,23 @@
     </view>
     <!-- 图片数 -->
     <view class="hero-count">{{detail.banners.length}}张</view>
+    <!-- Editorial 叠加标题 -->
+    <view class="hero-overlay">
+      <view class="hero-overlay-tags">
+        <text class="hero-overlay-tag" wx:for="{{detail.tags}}" wx:key="*this">{{item}}</text>
+      </view>
+      <text class="hero-overlay-title">{{detail.title}}</text>
+      <view class="hero-overlay-price">
+        <text class="hero-price-sym">¥</text>
+        <text class="hero-price-num">{{detail.price}}</text>
+        <text class="hero-price-unit">/人起</text>
+        <text class="hero-price-orig" wx:if="{{detail.originalPrice}}">¥{{detail.originalPrice}}</text>
+      </view>
+    </view>
   </view>
 
   <!-- 浮动内容卡片 -->
   <view class="content-card">
-    <!-- 标题 + 价格 -->
-    <view class="info-header">
-      <view class="info-left">
-        <text class="info-title">{{detail.title}}</text>
-        <view class="info-tags">
-          <text class="info-tag" wx:for="{{detail.tags}}" wx:key="*this">{{item}}</text>
-        </view>
-      </view>
-      <view class="info-price">
-        <view class="price-main">
-          <text class="price-sym">¥</text>
-          <text class="price-num">{{detail.price}}</text>
-        </view>
-        <text class="price-orig" wx:if="{{detail.originalPrice}}">¥{{detail.originalPrice}}</text>
-      </view>
-    </view>
-
     <!-- 快捷信息 -->
     <view class="info-meta">
       <view class="meta-pill">
@@ -163,6 +159,11 @@
     <view class="bottom-contact" bindtap="onContact">
       <view class="contact-icon-css"></view>
       <text class="contact-text">咨询</text>
+    </view>
+    <view class="bottom-price-info">
+      <text class="bottom-price-sym">¥</text>
+      <text class="bottom-price-num">{{detail.price}}</text>
+      <text class="bottom-price-unit">起</text>
     </view>
     <view class="bottom-book-btn" bindtap="onBook">
       <text>立即预订</text>

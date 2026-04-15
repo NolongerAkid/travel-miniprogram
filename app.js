@@ -52,11 +52,11 @@ App({
 
     // 分类数据 — iconType 用于 CSS 图标绘制, bgColor 用于 Bento 卡片
     categories: [
-      { id: 1, name: '火车游', iconType: 'train', bgColor: '#007AFF', bgLight: '#E3F0FF' },
-      { id: 2, name: '飞机游', iconType: 'plane', bgColor: '#FF6B35', bgLight: '#FFF0E8' },
-      { id: 3, name: '短线游', iconType: 'location', bgColor: '#34C759', bgLight: '#E8FAF0' },
-      { id: 4, name: '主题游', iconType: 'camera', bgColor: '#FF2D55', bgLight: '#FFE8ED' },
-      { id: 5, name: '定制游', iconType: 'diamond', bgColor: '#AF52DE', bgLight: '#F3E8FF' }
+      { id: 1, name: '火车游', iconType: 'train', bgColor: '#007AFF', bgLight: 'rgba(0, 122, 255, 0.1)' },
+      { id: 2, name: '飞机游', iconType: 'plane', bgColor: '#FF6B35', bgLight: 'rgba(255, 107, 53, 0.1)' },
+      { id: 3, name: '短线游', iconType: 'location', bgColor: '#34C759', bgLight: 'rgba(52, 199, 89, 0.1)' },
+      { id: 4, name: '主题游', iconType: 'camera', bgColor: '#FF2D55', bgLight: 'rgba(255, 45, 85, 0.1)' },
+      { id: 5, name: '定制游', iconType: 'diamond', bgColor: '#AF52DE', bgLight: 'rgba(175, 82, 222, 0.1)' }
     ]
   }
 })
