@@ -1,10 +1,12 @@
 <!-- 首页 — Apple Bento Grid -->
 <view class="page">
 
-  <!-- 氛围光斑 -->
-  <view class="ambient-blob blob-1"></view>
-  <view class="ambient-blob blob-2"></view>
-  <view class="ambient-blob blob-3"></view>
+  <!-- 氛围光斑 — 仅中高端设备渲染（低端 Android 跳过避免掉帧） -->
+  <block wx:if="{{enableAmbient}}">
+    <view class="ambient-blob blob-1"></view>
+    <view class="ambient-blob blob-2"></view>
+    <view class="ambient-blob blob-3"></view>
+  </block>
 
   <!-- 自定义导航栏 — 毛玻璃 -->
   <view class="nav-bar frosted-glass" style="padding-top: {{statusBarHeight}}px;">
@@ -192,7 +194,8 @@
             </view>
             <!-- 天数标签 -->
             <view class="hot-badge-days">
-              <text>{{item.duration}}天{{item.duration - 1}}晚</text>
+              <text wx:if="{{item.duration > 1}}">{{item.duration}}天{{item.nights || item.duration - 1}}晚</text>
+              <text wx:else>{{item.duration}}天</text>
             </view>
           </view>
           <!-- 底部渐变信息层 -->

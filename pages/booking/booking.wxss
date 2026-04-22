@@ -23,7 +23,7 @@
 }
 
 .route-cover-text {
-  color: #fff;
+  color: var(--color-text-white);
   font-size: 32rpx;
   font-weight: 600;
   text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.3);
@@ -142,7 +142,7 @@
 
 /* CSS 图标 — 人员 */
 .icon-people {
-  background: #5856D6;
+  background: var(--color-secondary);
 }
 .icon-people::after {
   content: '';
@@ -174,7 +174,7 @@
 
 /* CSS 图标 — 备注 */
 .icon-remark {
-  background: #FF9500;
+  background: var(--color-accent-light);
 }
 .icon-remark::after {
   content: '';
@@ -206,7 +206,7 @@
 
 /* CSS 图标 — 费用 */
 .icon-money {
-  background: linear-gradient(135deg, var(--color-accent), #FF9500);
+  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-light));
 }
 .icon-money::after {
   content: '';
@@ -352,7 +352,7 @@
 
 .stepper-btn.plus {
   background: var(--color-primary);
-  color: #fff;
+  color: var(--color-text-white);
   box-shadow: 0 4rpx 12rpx rgba(0, 122, 255, 0.3);
 }
 
@@ -641,7 +641,7 @@
 
 .submit-btn {
   background: var(--color-accent);
-  color: #fff;
+  color: var(--color-text-white);
   font-size: 30rpx;
   font-weight: 700;
   padding: 0 60rpx;
@@ -781,13 +781,13 @@
 
 .coupon-amount-symbol {
   font-size: 28rpx;
-  color: #fff;
+  color: var(--color-text-white);
   font-weight: 700;
 }
 
 .coupon-amount {
   font-size: 52rpx;
-  color: #fff;
+  color: var(--color-text-white);
   font-weight: 800;
 }
 

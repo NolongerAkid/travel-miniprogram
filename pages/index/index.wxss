@@ -98,7 +98,7 @@
   height: 0;
   border-left: 10rpx solid transparent;
   border-right: 10rpx solid transparent;
-  border-bottom: 8rpx solid #FBBF24;
+  border-bottom: 8rpx solid var(--color-star);
   margin-right: 4rpx;
   position: relative;
   top: -4rpx;
@@ -111,7 +111,7 @@
   height: 0;
   border-left: 10rpx solid transparent;
   border-right: 10rpx solid transparent;
-  border-top: 8rpx solid #FBBF24;
+  border-top: 8rpx solid var(--color-star);
   top: 4rpx;
   left: -10rpx;
 }
@@ -398,7 +398,7 @@
 .hero-title {
   font-size: var(--font-hero);
   font-weight: 800;
-  color: #fff;
+  color: var(--color-text-white);
   letter-spacing: -1px;
   line-height: 1.15;
   text-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.2);
@@ -636,7 +636,7 @@
 .hot-title {
   font-size: 32rpx;
   font-weight: 700;
-  color: #fff;
+  color: var(--color-text-white);
   letter-spacing: -0.3px;
   line-height: 1.35;
   display: -webkit-box;
@@ -659,13 +659,13 @@
 
 .hot-price .price-sym {
   font-size: 24rpx;
-  color: #fff;
+  color: var(--color-text-white);
   font-weight: 600;
 }
 
 .hot-price .price-num {
   font-size: 44rpx;
-  color: #fff;
+  color: var(--color-text-white);
   font-weight: 800;
   letter-spacing: -0.5px;
   line-height: 1;
@@ -720,7 +720,7 @@
   top: 16rpx;
   left: 16rpx;
   background: var(--color-accent);
-  color: #fff;
+  color: var(--color-text-white);
   font-size: 22rpx;
   font-weight: 600;
   padding: 8rpx 20rpx;
@@ -745,7 +745,7 @@
 .special-title {
   font-size: 32rpx;
   font-weight: 700;
-  color: #fff;
+  color: var(--color-text-white);
   letter-spacing: -0.3px;
   line-height: 1.35;
   display: -webkit-box;
@@ -763,7 +763,7 @@
 
 .special-tag {
   font-size: 20rpx;
-  color: #fff;
+  color: var(--color-text-white);
   background: rgba(255, 255, 255, 0.2);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
@@ -785,13 +785,13 @@
 
 .special-price .price-sym {
   font-size: 24rpx;
-  color: #fff;
+  color: var(--color-text-white);
   font-weight: 600;
 }
 
 .special-price .price-num {
   font-size: 44rpx;
-  color: #fff;
+  color: var(--color-text-white);
   font-weight: 800;
   letter-spacing: -0.5px;
   line-height: 1;

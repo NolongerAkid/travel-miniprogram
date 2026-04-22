@@ -8,6 +8,16 @@ App({
     this.globalData.screenWidth = systemInfo.screenWidth
     this.globalData.screenHeight = systemInfo.screenHeight
 
+    // 性能分级：低端 Android 关闭氛围光斑/降级视觉特效
+    // benchmarkLevel: -1=无法判断, 0~9=低端, 10~19=入门, 20~29=中端, 30+=旗舰
+    try {
+      var device = wx.getDeviceInfo()
+      this.globalData.enableAmbient =
+        device.platform === 'ios' || (device.benchmarkLevel || 0) >= 20
+    } catch (e) {
+      this.globalData.enableAmbient = false
+    }
+
     // 自动微信登录
     this.autoLogin()
   },
@@ -35,6 +45,7 @@ App({
   },
 
   globalData: {
+    enableAmbient: false, // 由 onLaunch 根据机型性能分级设置
     userInfo: null,
     apiBase: 'https://api.qiharshuangfeng.com/api', // 本地调试改为 http://localhost:3000/api
     statusBarHeight: 0,

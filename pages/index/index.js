@@ -10,7 +10,8 @@ Page({
     categories: [],
     hotTours: [],
     specialTours: [],
-    currentBanner: 0
+    currentBanner: 0,
+    enableAmbient: false
   },
 
   onLoad() {
@@ -18,7 +19,8 @@ Page({
       statusBarHeight: app.globalData.statusBarHeight,
       currentCity: app.globalData.currentCity,
       bannerList: app.globalData.bannerList,
-      categories: app.globalData.categories
+      categories: app.globalData.categories,
+      enableAmbient: app.globalData.enableAmbient
     })
     this.loadHomeData()
   },
